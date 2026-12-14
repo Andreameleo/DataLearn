@@ -1,7 +1,8 @@
-const CACHE = "dataleveling-v3";
+const CACHE = "dataleveling-v4";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "data/p1.js", "data/d1.js", "data/d2.js", "data/d3.js", "data/d4.js", "data/d5.js", "data/d6.js", "data/d7.js",
-  "data/py1.js", "data/py2.js", "data/py3.js", "data/py4.js", "data/py5.js", "data/py6.js", "data/py7.js", "data/py8.js", "data/py9.js", "data/py10.js"];
+  "data/py1.js", "data/py2.js", "data/py3.js", "data/py4.js", "data/py5.js", "data/py6.js", "data/py7.js", "data/py8.js", "data/py9.js", "data/py10.js",
+  "data/pb1.js", "data/pb2.js", "data/pb3.js", "data/pb4.js", "data/pb5.js", "data/pb6.js", "data/pb7.js", "data/pb8.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
