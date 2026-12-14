@@ -34,6 +34,10 @@ p,li{overflow-wrap:anywhere}
 .dname span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#f3d68a}
 .isle.locked .dname{color:#cdb8b2}
 .stair{display:block;position:relative;z-index:0;width:40%;height:auto;margin:-24% auto -30%;filter:drop-shadow(0 8px 10px #0008)}
+.stair.off{filter:grayscale(.9) brightness(.42) contrast(.9) drop-shadow(0 8px 10px #0008)!important;opacity:.85}
+.stair.on{filter:drop-shadow(0 0 14px #ffd16680) drop-shadow(0 8px 10px #0008)}
+body[data-realm=py] .stair.on{filter:drop-shadow(0 0 14px #7fd8ff90) drop-shadow(0 8px 10px #0008)}
+body[data-realm=sql] .stair.on{filter:drop-shadow(0 0 14px #ff6a3d90) drop-shadow(0 8px 10px #0008)}
 .pin{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
 .pin[role=button]{cursor:pointer}
 .med{display:flex;align-items:center;justify-content:center;gap:3px;min-width:34px;height:34px;padding:0 7px;border-radius:17px;background:#1a0a10eb;border:2px solid #6b4a2a;font-family:Cinzel,serif;font-weight:900;color:#f3d68a;font-size:14px;box-shadow:0 2px 8px #000c}
@@ -394,7 +398,7 @@ for(let d=ISLES.length-1;d>=0;d--){
     <p class="dname"><span>Isola ${ROMAN[d]}</span>${esc(I.name)}</p>
     <div class="ibox"><img class="iimg" src="img/${I.img}.webp" alt="Isola ${esc(I.name)}" width="${ISZ[I.img][0]}" height="${ISZ[I.img][1]}" decoding="async" ${I.ph?`style="filter:${R.ph} drop-shadow(0 16px 20px #000a)"`:""}>
     ${anyOpen?"":`<img class="fog" src="img/${NUBI[d%5]}.webp" alt="" style="left:-8%;top:30%;width:80%"><img class="fog" src="img/${NUBI[(d+2)%5]}.webp" alt="" style="right:-10%;top:55%;width:78%;animation-delay:-6s">`}
-    ${pins}</div></section>${d>0?`<img class="stair" src="img/${R.ph&&HAVE.has(RPX[R.key]+"scala")?RPX[R.key]+"scala":"scala"}.webp" alt="" width="491" height="1591" decoding="async" ${R.ph&&!HAVE.has(RPX[R.key]+"scala")?`style="filter:${R.ph} drop-shadow(0 8px 10px #0008)"`:""}>`:""}`}
+    ${pins}</div></section>${d>0?`<img class="stair${anyOpen?" on":" off"}" src="img/${R.ph&&HAVE.has(RPX[R.key]+"scala")?RPX[R.key]+"scala":"scala"}.webp" alt="" width="491" height="1591" decoding="async" ${R.ph&&!HAVE.has(RPX[R.key]+"scala")?`style="filter:${R.ph} drop-shadow(0 8px 10px #0008)"`:""}>`:""}`}
 app.innerHTML=`<header class="hud"><div class="top" style="background:none;position:static"><span class="brand"><img src="img/logo_mark.webp" alt="" width="28" height="29">DataLeveling</span><span class="pill">Liv. ${1+Math.floor(G.xp/200)}</span><span class="pill">${G.xp} XP</span><button class="x prof" id="prof" aria-label="Profilo">${ico("person",22,"#f3d68a")}</button></div>
 <div class="towers" style="margin:0"><button class="tw ${R.key==="sql"?"on":""}" data-r="sql">Regno Cremisi<small>SQL</small></button><button class="tw ${R.key==="py"?"on":""}" data-r="py">Regno Azzurro<small>Python</small></button><button class="tw ${R.key==="pbi"?"on":""}" data-r="pbi">Regno d'Oro<small>Power BI</small></button></div></header>
 <div class="climb">${html}</div>`;
