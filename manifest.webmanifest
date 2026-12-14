@@ -1,14 +1,14 @@
 {
-  "name": "DataLearn",
-  "short_name": "DataLearn",
-  "description": "Allenamento SQL, Python e Power BI in stile Duolingo, con giochi a storia.",
+  "name": "DataLeveling",
+  "short_name": "DataLevel",
+  "description": "Scala la Torre Cremisi e impara SQL piano dopo piano: lezioni, labirinti e boss in stile anime fantasy.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#3B4046",
+  "background_color": "#140a10",
+  "theme_color": "#140a10",
   "icons": [
     {
       "src": "icon-192.png",
