@@ -1,5 +1,6 @@
-const CACHE = "datalearn-v1";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "datalearn-v2";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
+  "data/sql.js", "data/py.js", "data/pbi.js", "data/games.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -13,20 +14,22 @@ self.addEventListener("activate", e => {
   );
 });
 
+// File dell'app: prima la rete (così ricevi subito gli aggiornamenti), poi la cache se sei offline.
+// Font di Google: prima la cache, poi la rete.
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Pagina: prima la rete (per ricevere gli aggiornamenti), poi la cache se sei offline
-  if (req.mode === "navigate") {
+  if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put("index.html", copy)); return r; })
-        .catch(() => caches.match("index.html"))
+      fetch(req).then(r => {
+        if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return r;
+      }).catch(() => caches.match(req).then(hit => hit || caches.match("index.html")))
     );
     return;
   }
-  // Font e file statici: prima la cache, poi la rete (e salva per l'uso offline)
-  if (url.origin === location.origin || url.host.endsWith("googleapis.com") || url.host.endsWith("gstatic.com")) {
+  if (url.host.endsWith("googleapis.com") || url.host.endsWith("gstatic.com")) {
     e.respondWith(
       caches.match(req).then(hit => hit || fetch(req).then(r => {
         const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r;

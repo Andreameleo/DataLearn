@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1cb0f6">
+<title>DataLearn</title>
+<meta name="claude:search" content="DataLearn è un'app per allenarsi con SQL, Python e Power BI in stile Duolingo, pensata per il telefono. Ha percorsi a unità con mini-teoria, esercizi a risposta multipla, a blocchetti e con spazi da completare, spiegazioni e ripasso degli errori. Ci sono anche giochi a storia (giallo, calcio, Marte, F1, colpo in banca, ristorante) da risolvere con query e codice.">
+<meta name="theme-color" content="#3B4046">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>DataLearn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131f24);--card:light-dark(#ffffff,#1b2a31);--line:light-dark(#e5e5e5,#37464f);--ink:light-dark(#3c3c3c,#f1f7fb);--mut:light-dark(#6f6f6f,#a3b4bd);--code:light-dark(#f3f6f9,#0e171c);--sql:#1cb0f6;--sqld:#1580b8;--py:#ff9600;--pyd:#cc6f00;--my:#7a4fd6;--myd:#55339f;--ok:#58cc02;--okd:#3f9a00;--bad:#ff4b4b;--badd:#d42a2a;--ac:var(--sql);--acd:var(--sqld)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131f24);--card:light-dark(#ffffff,#1b2a31);--line:light-dark(#e5e5e5,#37464f);--ink:light-dark(#3c3c3c,#f1f7fb);--mut:light-dark(#6f6f6f,#a3b4bd);--code:light-dark(#f3f6f9,#0e171c);--ok:#58cc02;--okd:#3f9a00;--bad:#ff4b4b;--badd:#d42a2a;--ac:#e5484d;--acd:#b4282d;--on:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.t-sql{--ac:#e5484d;--acd:#b4282d;--on:#fff}.t-py{--ac:#2f7de1;--acd:#1d5bb0;--on:#fff}.t-pbi{--ac:#f2c811;--acd:#c49f00;--on:#3a2f00}.t-game{--ac:#7a4fd6;--acd:#55339f;--on:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
 .q,.opt,.card h3,.sheet p,.story p,.th p,.clue{overflow-wrap:anywhere}
-body.py{--ac:var(--py);--acd:var(--pyd)}body.my{--ac:var(--my);--acd:var(--myd)}
 h1,h2,h3{font-weight:900;line-height:1.1;margin:0 0 .4em}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
@@ -25,93 +26,100 @@ pre,.scroll{overflow-x:auto}code,pre{font-family:"JetBrains Mono",ui-monospace,m
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="t-sql">
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 0 10px;border-bottom:2px solid var(--line);margin-bottom:16px}
-.brand{font-weight:900;font-size:20px;flex:1}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:12px 0 10px;border-bottom:2px solid var(--line);margin-bottom:16px}
+.brand{font-weight:900;font-size:20px;flex:1;display:flex;align-items:center;gap:8px}
+.mark{width:34px;height:34px;background:#fff;border-radius:9px;padding:2px;flex:none}
 .pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;padding:6px 10px;border-radius:12px;border:2px solid var(--line);font-size:15px}
 .pill svg{width:18px;height:18px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.tab{border:2px solid var(--line);border-bottom-width:5px;background:var(--card);border-radius:16px;padding:12px;font-weight:900;font-size:18px;min-height:56px}
-.tab.on.s{background:var(--sql);border-color:var(--sqld);color:#fff}.tab.on.p{background:var(--py);border-color:var(--pyd);color:#fff}
-.hero{background:var(--ac);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:26px;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 5px 0 var(--acd)}
-.hero h2{font-size:24px;margin:0}.hero p{margin:4px 0 0;opacity:.95}
-.hero .go{background:#fff;color:var(--acd);border:0;border-radius:14px;padding:12px 16px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none;min-height:44px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.tab{border:2px solid var(--line);border-bottom-width:5px;background:var(--card);border-radius:16px;padding:10px 6px;font-weight:900;font-size:16px;min-height:54px;line-height:1.1}
+.tab.on{background:var(--ac);border-color:var(--acd);color:var(--on)}
+.hero{background:var(--ac);color:var(--on);border-radius:20px;padding:18px 20px;margin-bottom:26px;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 5px 0 var(--acd)}
+.hero h2{font-size:23px;margin:0}.hero p{margin:4px 0 0;opacity:.95}
+.hero .go{background:#fff;color:#3b4046;border:0;border-radius:14px;padding:12px 16px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none;min-height:44px}
 .path{display:flex;flex-direction:column;align-items:center;gap:22px;padding:6px 0 30px}
 .node{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;max-width:180px;text-align:center}
-.dot{width:76px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:var(--ac);color:#fff;box-shadow:0 7px 0 var(--acd)}
-.node.done .dot{background:#ffc800;box-shadow:0 7px 0 #d9a400;color:#6b4e00}
+.dot{width:76px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:var(--ac);color:var(--on);box-shadow:0 7px 0 var(--acd)}
+.node.done .dot{background:var(--ok);box-shadow:0 7px 0 var(--okd);color:#fff}
 .node.lock .dot{background:var(--line);box-shadow:0 7px 0 light-dark(#cfcfcf,#26353d);color:var(--mut)}
-.node.cur .dot{outline:6px solid color-mix(in srgb,var(--ac) 30%,transparent);outline-offset:4px}
+.node.cur .dot{outline:6px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:4px}
 .node b{font-size:16px}.node small{color:var(--mut);font-size:14px;line-height:1.3}
 .node.lock b{color:var(--mut)}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .nav button{background:none;border:2px solid transparent;border-radius:14px;padding:8px 4px;font-weight:800;font-size:14px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px}
 .nav button svg{width:24px;height:24px}
-.nav button.on{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.nav button.on{color:var(--ink);border-color:var(--line);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 </style>
-<div id="app"><p style="padding:40px 0;text-align:center;font-weight:800">Caricamento delle lezioni…</p></div>
+<div id="app"><p style="padding:40px 0;text-align:center;font-weight:800">Caricamento…</p></div>
 
 <style>
 .lt{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:14px;padding:14px 0}
 .x{background:none;border:0;font-size:30px;line-height:1;color:var(--mut);width:44px;height:44px;flex:none}
 .bar{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .3s}
-.eb{color:var(--ac);font-weight:900;font-size:14px;margin:6px 0 4px}
-.th h1{font-size:32px}
-.th p{font-size:17px}
-.th p code,.ex p code{background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em}
+.eb{color:var(--acd);font-weight:900;font-size:14px;margin:6px 0 4px}
+.t-pbi .eb{color:light-dark(#8a6f00,#f2c811)}
+.th h1{font-size:32px}.th p{font-size:17px}
+.th p code,.ex p code,.story code{background:var(--code);padding:1px 6px;border-radius:6px;font-size:.88em}
 .code{background:var(--code);border:2px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.55;margin:12px 0;white-space:pre}
 .code .k{color:light-dark(#0b6fb0,#5cc8ff);font-weight:700}.code .s{color:light-dark(#b3261e,#ff8c7a)}.code .n{color:light-dark(#8a4dd6,#c9a7ff)}
-.slot{display:inline-block;min-width:4ch;border-bottom:3px solid var(--ac);color:var(--ac);font-weight:700;text-align:center}
+.slot{display:inline-block;min-width:4ch;border-bottom:3px solid var(--ac);color:var(--acd);font-weight:700;text-align:center}
 .q{font-size:22px;font-weight:900;line-height:1.25;margin:8px 0 12px}
 .opts{display:grid;gap:10px}
 .opt,.chip,.tile{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:12px 14px;text-align:start;font-weight:700;min-height:48px}
 .opt.mono,.chip,.tile{font-family:"JetBrains Mono",monospace;font-size:14px;white-space:pre-wrap;word-break:break-word}
-.opt.sel,.chip.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--acd)}
+.opt.sel,.chip.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--card))}
 .chips,.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .chip,.tile{padding:10px 12px;min-height:44px}
 .tile.used{visibility:hidden}
 .ans{min-height:110px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;background:repeating-linear-gradient(transparent 0 55px,var(--line) 55px 57px)}
 .foot{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:2px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
 .foot>div{max-width:600px;margin:0 auto;display:grid;gap:10px}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 5px 0 var(--acd);min-height:52px;width:100%}
+.btn{background:var(--ac);color:var(--on);border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 5px 0 var(--acd);min-height:52px;width:100%}
 .btn:disabled{background:var(--line);color:var(--mut);box-shadow:0 5px 0 light-dark(#cfcfcf,#26353d);cursor:default}
-.btn.ghost{background:transparent;color:var(--ac);box-shadow:none;border:2px solid var(--line)}
 .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--acd)}
 </style>
 
 <style>
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:18px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-height:80vh;overflow-y:auto}
-.sheet.show{transform:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:18px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;max-height:80vh;overflow-y:auto}
+.sheet.show{transform:none;visibility:visible;transition:transform .25s ease}
 .sheet>div{max-width:600px;margin:0 auto}
 .sheet.ok{background:light-dark(#d7ffb8,#1f3a12)}.sheet.bad{background:light-dark(#ffdfe0,#3d1a1c)}
 .sheet h3{font-size:24px;margin-bottom:6px}
 .sheet.ok h3{color:light-dark(#3f8a00,#8ee04c)}.sheet.bad h3{color:light-dark(#c4222a,#ff8a8a)}
 .sheet p{margin:6px 0 12px;font-size:16px}
 .sheet .code{background:var(--bg);margin:6px 0 10px}
-.sheet.ok .btn{background:var(--ok);box-shadow:0 5px 0 var(--okd)}.sheet.bad .btn{background:var(--bad);box-shadow:0 5px 0 var(--badd)}
+.sheet .btn{color:#fff}.sheet.ok .btn{background:var(--ok);box-shadow:0 5px 0 var(--okd)}.sheet.bad .btn{background:var(--bad);box-shadow:0 5px 0 var(--badd)}
 .end{text-align:center;padding:30px 0}
-.end h1{font-size:34px;color:var(--ac)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-.stat{border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.stat b{display:block;background:var(--ac);color:#fff;padding:6px;font-size:14px}
+.end h1{font-size:34px;color:var(--acd)}
+.t-pbi .end h1{color:light-dark(#8a6f00,#f2c811)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin:22px 0}
+.stat{border:2px solid var(--line);border-radius:16px;overflow:hidden;text-align:center}
+.stat b{display:block;background:var(--ac);color:var(--on);padding:6px;font-size:14px}
 .stat span{display:block;font-size:28px;font-weight:900;padding:10px}
 .card{border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:16px;margin-bottom:14px;background:var(--card)}
-.card h3{font-size:19px}.mut{color:var(--mut)}
+.card h3{font-size:18px}.mut{color:var(--mut)}
 </style>
 
 <style>
-.mhero{background:var(--myd);color:#fff;border-radius:22px;overflow:hidden;margin-bottom:22px}
-.mhero svg{display:block;width:100%;height:auto}
-.mhero div{padding:4px 20px 20px}
-.mhero h1{font-size:30px}.mhero p{margin:0;opacity:.92}
+.ghero{background:var(--acd);color:#fff;border-radius:22px;overflow:hidden;margin-bottom:22px}
+.ghero svg{display:block;width:100%;height:auto}
+.ghero div{padding:4px 20px 20px}
+.ghero h1{font-size:28px}.ghero p{margin:0;opacity:.92}
+.games{display:grid;gap:14px}
+.game{display:block;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:0;overflow:hidden}
+.game svg{display:block;width:100%;height:auto;aspect-ratio:600/150}
+.game div{padding:12px 16px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.game b{display:block;font-size:18px;font-weight:900}.game small{color:var(--mut);font-size:14px}
+.game .pr{flex:none;font-weight:900;font-size:15px;padding:6px 10px;border-radius:12px;background:var(--gc);color:#fff}
 .ch{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px;margin-bottom:12px;min-height:72px}
-.ch .n{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--my);color:#fff}
-.ch.done .n{background:#ffc800;color:#6b4e00}.ch.lock .n{background:var(--line);color:var(--mut)}
+.ch .n{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--ac);color:#fff}
+.ch.done .n{background:var(--ok)}.ch.lock .n{background:var(--line);color:var(--mut)}
 .ch b{display:block;font-size:17px}.ch small{color:var(--mut);font-size:14px}
 .story p{font-size:17px}
-.story .who{font-weight:900;color:var(--my)}
+.story .who{font-weight:900;color:var(--acd)}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 16px}
 th,td{border-bottom:2px solid var(--line);padding:8px 6px;text-align:start}
 th{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mut)}
@@ -124,347 +132,94 @@ td.null{color:var(--mut);font-style:italic}
 <nav class="nav" id="nav">
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 16.5c4-1 3-7 7.5-9"/></svg>Percorso</button>
   <button data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>Ripasso</button>
-  <button data-v="myst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 18 4.5 7l5 4.5L12 5l2.5 6.5 5-4.5L21 18z"/></svg>Il giallo</button>
+  <button data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 7l-1 2.4a2.5 2.5 0 0 1-4.3.5L15 15H9l-1.3 1.9a2.5 2.5 0 0 1-4.3-.5l-1-2.4A5 5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="16" cy="11" r=".6" fill="currentColor"/></svg>Giochi</button>
 </nav>
 
+<script src="data/sql.js"></script>
+<script src="data/py.js"></script>
+<script src="data/pbi.js"></script>
+<script src="data/games.js"></script>
 <script>
 {
-/* ===== Contenuti: SQL ===== */
-const SQL=[
-{id:"s1",t:"SELECT e FROM",d:"Scegliere colonne da una tabella",th:[
-"Ogni query parte da due parole: <b>SELECT</b> dice quali colonne vuoi, <b>FROM</b> da quale tabella. Con <code>*</code> prendi tutte le colonne.",
-"Con <b>AS</b> dai un nome nuovo (alias) a una colonna, anche calcolata. La query legge e basta: non modifica nulla.",
-{c:"SELECT name, city\nFROM customers;\n\nSELECT name, price * 1.22 AS price_with_vat\nFROM products;"},
-"Negli esercizi useremo tabelle da e-commerce: customers, orders, products."],ex:[
-{t:"mc",q:"Quale query restituisce tutte le colonne della tabella orders?",m:1,o:["SELECT * FROM orders;","SELECT orders;","SELECT ALL orders;","FROM orders SELECT *;"],a:0,x:"L'asterisco vuol dire 'tutte le colonne', e SELECT si scrive sempre prima di FROM."},
-{t:"bk",q:"Seleziona nome e città dei clienti",w:["SELECT","name,","city","FROM","customers"],z:["WHERE","orders"],x:"Le colonne si separano con la virgola, poi FROM indica la tabella."},
-{t:"fl",q:"Rinomina la colonna amount in total_amount",c:"SELECT amount ___ total_amount\nFROM orders;",o:["AS","IS","TO","="],a:0,x:"AS crea un alias: la colonna nel risultato si chiamerà total_amount."},
-{t:"mc",q:"Cosa fa questa query?",c:"SELECT name, price * 1.22 AS price_with_vat\nFROM products;",o:["Mostra nome e prezzo IVA inclusa di ogni prodotto","Aggiorna il prezzo nella tabella products","Dà errore: in SELECT non si fanno calcoli","Mostra solo i prodotti con IVA"],a:0,x:"In SELECT puoi fare calcoli: il risultato è una colonna nuova solo nell'output. La tabella non cambia."},
-{t:"bk",q:"Prendi order_id e amount da orders, con amount rinominato total",w:["SELECT","order_id,","amount","AS","total","FROM","orders"],z:["customers","="],x:"L'alias va subito dopo la colonna: amount AS total."},
-{t:"mc",q:"In che ordine il motore SQL elabora SELECT e FROM?",o:["Prima FROM, poi SELECT","Prima SELECT, poi FROM","Contemporaneamente","Dipende dal database"],a:0,x:"Si scrive SELECT per primo, ma il motore prima trova la tabella (FROM) e poi sceglie le colonne. Per questo un alias creato in SELECT non si può usare in WHERE."}]},
+const MARK='<svg class="mark" viewBox="140 130 370 370" aria-hidden="true"> <defs><clipPath id="lensH"><circle cx="300" cy="300" r="132"/></clipPath></defs> <g clip-path="url(#lensH)"> <rect x="186" y="318" width="58" height="200" rx="10" fill="#E5484D"/> <rect x="257" y="262" width="58" height="260" rx="10" fill="#2F7DE1"/> <rect x="328" y="200" width="58" height="320" rx="10" fill="#F2C811"/> </g> <circle cx="300" cy="300" r="148" fill="none" stroke="#3B4046" stroke-width="30"/> <path d="M410 410 L488 488" stroke="#3B4046" stroke-width="48" stroke-linecap="round"/> <path d="M150 352 L236 278 L284 304 L418 180" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/> <path d="M150 352 L236 278 L284 304 L404 193" fill="none" stroke="#3B4046" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/> <path d="M458 143 L432 218 L381 163 Z" fill="#3B4046" stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/> </svg>';
+const TR=[{k:"sql",n:"SQL",l:"sql",u:window.DL_SQL||[]},{k:"py",n:"Python",l:"py",u:window.DL_PY||[]},{k:"pbi",n:"Power BI",l:"dax",u:window.DL_PBI||[]}];
+const GAMES=window.DL_GAMES||[];
+TR.forEach(t=>t.u.forEach(u=>{u.lang=t.l;u.tk=t.k}));
+const ALL=TR.flatMap(t=>t.u);
+const unitById=id=>ALL.find(u=>u.id===id);
+const trackOf=k=>TR.find(t=>t.k===k)||TR[0];
 
-{id:"s2",t:"Filtrare con WHERE",d:"Operatori, IN, BETWEEN, LIKE, NULL",th:[
-"<b>WHERE</b> tiene solo le righe che rispettano una condizione. Operatori: <code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code>, combinati con <b>AND</b>, <b>OR</b>, <b>NOT</b>.",
-"<b>IN</b> confronta con una lista, <b>BETWEEN</b> con un intervallo (estremi inclusi), <b>LIKE</b> con un modello: <code>%</code> è qualsiasi testo, <code>_</code> un solo carattere.",
-{c:"SELECT *\nFROM customers\nWHERE city IN ('Roma', 'Milano')\n  AND name LIKE 'Ma%';"},
-"Attenzione: per i valori mancanti si scrive sempre <code>IS NULL</code>, mai <code>= NULL</code>."],ex:[
-{t:"bk",q:"Ordini con importo superiore a 100",w:["SELECT","*","FROM","orders","WHERE","amount",">","100"],z:["<","HAVING"],x:"WHERE va dopo FROM e filtra le singole righe."},
-{t:"mc",q:"Come trovi i clienti senza città?",m:1,o:["WHERE city IS NULL","WHERE city = NULL","WHERE city = ''","WHERE NULL(city)"],a:0,x:"NULL non è uguale a niente, nemmeno a se stesso: city = NULL non restituisce mai righe. Serve IS NULL. E '' è una stringa vuota, cosa diversa da NULL."},
-{t:"fl",q:"Clienti di Roma o di Milano",c:"SELECT name\nFROM customers\nWHERE city ___ ('Roma', 'Milano');",o:["IN","LIKE","BETWEEN","="],a:0,x:"IN equivale a city = 'Roma' OR city = 'Milano', ma è più compatto."},
-{t:"mc",q:"Con WHERE name LIKE 'Ma%', quale nome NON viene trovato?",o:["Emma","Marco","Mattia","Maria"],a:0,x:"'Ma%' vuol dire 'comincia con Ma'. Emma contiene 'ma' ma non comincia così."},
-{t:"mc",q:"Un ordine 'shipped' da 50 € viene restituito?",c:"SELECT * FROM orders\nWHERE status = 'shipped'\n   OR status = 'delivered' AND amount > 500;",o:["Sì: AND viene valutato prima di OR","No: amount è minore di 500","No: la query dà errore","Solo se non è delivered"],a:0,x:"AND ha precedenza su OR: la condizione si legge shipped OR (delivered AND amount > 500). Con OR e AND insieme usa sempre le parentesi."},
-{t:"fl",q:"Ordini di gennaio 2026, estremi inclusi",c:"SELECT *\nFROM orders\nWHERE order_date ___ '2026-01-01' AND '2026-01-31';",o:["BETWEEN","IN","FROM","LIKE"],a:0,x:"BETWEEN include gli estremi. Se la colonna ha anche l'ora, '2026-01-31' vale mezzanotte e perdi quasi tutto il 31: con i timestamp meglio >= '2026-01-01' AND < '2026-02-01'."}]},
-
-{id:"s3",t:"Ordinare e deduplicare",d:"ORDER BY, DISTINCT, TOP",th:[
-"<b>ORDER BY</b> ordina il risultato: <b>ASC</b> crescente (predefinito) o <b>DESC</b> decrescente. Puoi ordinare per più colonne.",
-"<b>DISTINCT</b> elimina le righe duplicate. <b>TOP n</b> (SQL Server, Fabric) o <b>LIMIT n</b> (PostgreSQL, MySQL) prendono solo le prime n righe.",
-{c:"SELECT TOP 10 name, amount\nFROM orders\nORDER BY amount DESC;"},
-"Senza ORDER BY l'ordine delle righe non è garantito, nemmeno se 'sembra' stabile."],ex:[
-{t:"bk",q:"I 5 ordini con importo più alto (T-SQL)",w:["SELECT","TOP 5","*","FROM","orders","ORDER BY","amount","DESC"],z:["ASC","LIMIT"],x:"TOP 5 va subito dopo SELECT; DESC mette in cima i valori più grandi."},
-{t:"mc",q:"Elenco delle città dei clienti, senza ripetizioni",m:1,o:["SELECT DISTINCT city FROM customers;","SELECT UNIQUE city FROM customers;","SELECT city DISTINCT FROM customers;","SELECT city FROM customers GROUP;"],a:0,x:"DISTINCT va subito dopo SELECT."},
-{t:"fl",q:"Dal più recente al più vecchio",c:"SELECT *\nFROM orders\nORDER BY order_date ___;",o:["DESC","ASC","DOWN","REVERSE"],a:0,x:"Le date più recenti sono le più 'grandi', quindi servono in ordine decrescente: DESC."},
-{t:"mc",q:"Come vengono ordinate le righe?",c:"SELECT name, city\nFROM customers\nORDER BY city, name;",o:["Per città; a parità di città, per nome","Per nome, poi per città","Solo per città","Dà errore"],a:0,x:"La seconda colonna serve solo a ordinare le righe che hanno la prima uguale."},
-{t:"mc",q:"SELECT DISTINCT city, name restituisce…",o:["Le combinazioni uniche di città e nome","Le città uniche, con un nome a caso","I nomi unici","Un errore"],a:0,x:"DISTINCT vale per l'intera riga, non per la prima colonna."},
-{t:"mc",q:"Senza ORDER BY, in che ordine arrivano le righe?",o:["Nessun ordine garantito","Per chiave primaria","In ordine di inserimento","In ordine alfabetico"],a:0,x:"Il motore restituisce le righe come gli conviene, e su Fabric o Spark l'ordine cambia anche tra un'esecuzione e l'altra. Un TOP senza ORDER BY prende righe a caso."}]},
-
-{id:"s4",t:"Aggregare: GROUP BY",d:"COUNT, SUM, AVG, HAVING",th:[
-"Le funzioni di aggregazione riassumono molte righe in una: <b>COUNT</b>, <b>SUM</b>, <b>AVG</b>, <b>MIN</b>, <b>MAX</b>. Tutte ignorano i NULL, tranne <code>COUNT(*)</code> che conta le righe.",
-"<b>GROUP BY</b> crea una riga per gruppo. Ogni colonna in SELECT che non è aggregata deve stare nel GROUP BY.",
-{c:"SELECT city, COUNT(*) AS n_customers\nFROM customers\nWHERE signup_date >= '2025-01-01'\nGROUP BY city\nHAVING COUNT(*) > 10;"},
-"<b>WHERE</b> filtra le righe prima di raggruppare, <b>HAVING</b> filtra i gruppi dopo."],ex:[
-{t:"bk",q:"Totale speso da ogni cliente",w:["SELECT","customer_id,","SUM(amount)","FROM","orders","GROUP BY","customer_id"],z:["COUNT(amount)","ORDER BY"],x:"Una riga per customer_id, con la somma dei suoi importi."},
-{t:"mc",q:"La tabella ha 10 righe, la colonna email ha 3 NULL. Quanto vale COUNT(email)?",o:["7","10","3","NULL"],a:0,x:"COUNT(colonna) conta solo i valori non NULL. COUNT(*) avrebbe dato 10."},
-{t:"fl",q:"Solo i clienti con più di 5 ordini",c:"SELECT customer_id, COUNT(*) AS n_orders\nFROM orders\nGROUP BY customer_id\n___ COUNT(*) > 5;",o:["HAVING","WHERE","FILTER","AND"],a:0,x:"La condizione riguarda un aggregato, quindi va in HAVING, dopo il GROUP BY."},
-{t:"mc",q:"Cosa succede?",c:"SELECT city, name, COUNT(*)\nFROM customers\nGROUP BY city;",o:["Errore: name non è né raggruppata né aggregata","Restituisce un nome a caso per città","Conta i nomi","Funziona solo in Fabric"],a:0,x:"Per ogni città ci sono molti nomi e il motore non sa quale mostrare. Metti name nel GROUP BY oppure aggregala, per esempio con MAX(name)."},
-{t:"fl",q:"Quanti clienti diversi hanno fatto almeno un ordine?",c:"SELECT COUNT(___ customer_id)\nFROM orders;",o:["DISTINCT","UNIQUE","ALL","ONLY"],a:0,x:"COUNT(DISTINCT col) conta i valori diversi: è un controllo che userai spesso per le chiavi."},
-{t:"mc",q:"Quanto vale AVG(amount) sui valori 10, NULL, 20?",o:["15","10","NULL","0"],a:0,x:"Il NULL viene ignorato: (10 + 20) / 2 = 15. Se il NULL andasse contato come 0, servirebbe AVG(COALESCE(amount, 0))."},
-{t:"mc",q:"Vuoi il fatturato per città ma solo degli ordini 'paid'. Dove metti status = 'paid'?",o:["In WHERE, prima del GROUP BY","In HAVING","In SELECT","In ORDER BY"],a:0,x:"È un filtro sulle singole righe, quindi WHERE. Così scarti le righe prima di aggregare, ed è anche più efficiente."}]},
-
-{id:"s5",t:"Unire tabelle: JOIN",d:"INNER JOIN, LEFT JOIN, anti-join",th:[
-"<b>INNER JOIN</b> tiene solo le righe che trovano corrispondenza in entrambe le tabelle. <b>LEFT JOIN</b> tiene tutte le righe della tabella di sinistra e mette NULL dove a destra non c'è corrispondenza.",
-"La condizione di aggancio va in <b>ON</b>. Gli alias (c, o) accorciano i nomi delle tabelle.",
-{c:"SELECT c.name, o.order_id, o.amount\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON o.customer_id = c.customer_id;"},
-"Se una chiave si ripete, la JOIN moltiplica le righe. È la prima cosa da controllare quando i conteggi non tornano."],ex:[
-{t:"bk",q:"Nome del cliente e importo di ogni ordine",w:["SELECT","c.name,","o.amount","FROM","customers c","JOIN","orders o","ON","o.customer_id","=","c.customer_id"],z:["WHERE","USING"],x:"JOIN da solo equivale a INNER JOIN. ON dice quali colonne devono coincidere."},
-{t:"mc",q:"Vuoi tutti i clienti, anche quelli che non hanno mai ordinato",m:1,o:["customers LEFT JOIN orders","customers INNER JOIN orders","orders LEFT JOIN customers","customers CROSS JOIN orders"],a:0,x:"La tabella da tenere per intero va a sinistra del LEFT JOIN."},
-{t:"fl",q:"Clienti che non hanno mai ordinato (anti-join)",c:"SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id ___;",o:["IS NULL","= NULL","= 0","IS EMPTY"],a:0,x:"Dopo il LEFT JOIN, chi non ha ordini ha NULL in tutte le colonne di orders. È lo schema classico dell'anti-join."},
-{t:"mc",q:"Un cliente ha 3 ordini. Quante righe ha nel risultato di customers JOIN orders?",o:["3","1","4","Dipende dall'ON"],a:0,x:"Una riga per ogni coppia che corrisponde. Se poi sommi una colonna di customers, come un budget, la conti 3 volte."},
-{t:"mc",q:"Che effetto ha questo WHERE dopo un LEFT JOIN?",c:"SELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.status = 'paid';",o:["Lo trasforma in un INNER JOIN: i clienti senza ordini spariscono","Nessuno","Dà errore","Tiene i clienti senza ordini con status NULL"],a:0,x:"Per i clienti senza ordini o.status è NULL, e NULL = 'paid' non è vero. Se vuoi tenerli, sposta la condizione nell'ON: ON ... AND o.status = 'paid'."},
-{t:"mc",q:"1.000 ordini, 50 prodotti, JOIN senza condizione (CROSS JOIN). Quante righe?",o:["50.000","1.000","1.050","50"],a:0,x:"Ogni riga si abbina a tutte le righe dell'altra tabella: 1.000 × 50. Un ON sbagliato può fare un danno simile."}]},
-
-{id:"s6",t:"CASE, NULL e date",d:"Categorie, COALESCE, funzioni data",th:[
-"<b>CASE WHEN … THEN … ELSE … END</b> crea valori in base a condizioni: è l'if/else di SQL. Se nessuna condizione è vera e manca ELSE, il risultato è NULL.",
-"<b>COALESCE(a, b, …)</b> restituisce il primo valore non NULL. Per le date in T-SQL: <code>YEAR()</code>, <code>DATEDIFF(day, a, b)</code>, <code>DATEADD(month, 1, d)</code>.",
-{c:"SELECT order_id,\n  CASE WHEN amount >= 1000 THEN 'big'\n       WHEN amount >= 100 THEN 'medium'\n       ELSE 'small' END AS size,\n  COALESCE(coupon, 'none') AS coupon\nFROM orders;"}],ex:[
-{t:"bk",q:"'big' per gli ordini sopra 1000, altrimenti 'small'",w:["CASE","WHEN","amount > 1000","THEN","'big'","ELSE","'small'","END"],z:["IF","ELSEIF"],x:"In SQL non esiste IF dentro una SELECT: si usa CASE, che chiude sempre con END."},
-{t:"fl",q:"Se city è NULL, mostra 'Unknown'",c:"SELECT name, ___(city, 'Unknown') AS city\nFROM customers;",o:["COALESCE","NULLIF","IFNULLS","DEFAULT"],a:0,x:"COALESCE prende il primo argomento non NULL. NULLIF fa il contrario: trasforma un valore in NULL."},
-{t:"mc",q:"Cosa restituisce CASE se nessun WHEN è vero e manca l'ELSE?",o:["NULL","Un errore","0","Una stringa vuota"],a:0,x:"Senza ELSE il valore implicito è NULL. Nei report questo produce buchi silenziosi."},
-{t:"mc",q:"Numero di ordini per anno (T-SQL): quale funziona?",m:1,o:["SELECT YEAR(order_date) AS y, COUNT(*) FROM orders GROUP BY YEAR(order_date);","SELECT YEAR(order_date) AS y, COUNT(*) FROM orders GROUP BY y;","SELECT YEAR(order_date), COUNT(*) FROM orders GROUP BY order_date;","SELECT YEAR(*), COUNT(*) FROM orders;"],a:0,x:"In T-SQL il GROUP BY viene elaborato prima del SELECT, quindi non vede l'alias y: devi ripetere l'espressione. Raggruppare per order_date darebbe un gruppo per giorno."},
-{t:"fl",q:"Giorni tra ordine e spedizione",c:"SELECT order_id,\n  ___(day, order_date, ship_date) AS days_to_ship\nFROM orders;",o:["DATEDIFF","DATEADD","DATEPART","DAYS"],a:0,x:"DATEDIFF(unità, inizio, fine) restituisce la differenza; DATEADD invece somma un intervallo a una data."},
-{t:"mc",q:"Contare i resi per cliente in una sola query",m:1,o:["SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END)","COUNT(status = 'returned')","COUNT(WHERE status = 'returned')","SUM(status) = 'returned'"],a:0,x:"È l'aggregazione condizionale: con più SUM(CASE …) affiancate costruisci un pivot, con una colonna per stato."}]},
-
-{id:"s7",t:"Sottoquery e CTE",d:"IN, EXISTS, WITH",th:[
-"Una <b>sottoquery</b> è una query dentro un'altra: in WHERE (con IN, EXISTS o un confronto) oppure in FROM come tabella temporanea.",
-"Una <b>CTE</b> (<code>WITH nome AS (…)</code>) dà un nome a un passaggio intermedio. Più CTE si separano con la virgola e si leggono dall'alto in basso, come i passaggi di un ETL.",
-{c:"WITH customer_totals AS (\n  SELECT customer_id, SUM(amount) AS total\n  FROM orders\n  GROUP BY customer_id\n)\nSELECT *\nFROM customer_totals\nWHERE total > 1000;"}],ex:[
-{t:"bk",q:"Prodotti più cari della media",w:["SELECT","name","FROM","products","WHERE","price >","(SELECT AVG(price)","FROM products)"],z:["HAVING","MAX(price)"],x:"La sottoquery tra parentesi calcola un solo valore, la media, e lo confronta con il prezzo di ogni riga."},
-{t:"fl",q:"Definisci una CTE",c:"WITH big_orders ___ (\n  SELECT * FROM orders WHERE amount > 1000\n)\nSELECT COUNT(*) FROM big_orders;",o:["AS","IS","=","TO"],a:0,x:"La sintassi è WITH nome AS (query)."},
-{t:"mc",q:"Clienti con almeno un ordine: quale è corretto?",m:1,o:["WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)","WHERE EXISTS orders","WHERE c.customer_id IN orders","WHERE c.customer_id = (SELECT customer_id FROM orders)"],a:0,x:"EXISTS è vero se la sottoquery trova almeno una riga. L'ultima opzione dà errore appena la sottoquery restituisce più di un valore."},
-{t:"mc",q:"Trappola: orders contiene una riga con customer_id NULL. Cosa restituisce questa query?",c:"SELECT name\nFROM customers\nWHERE customer_id NOT IN (SELECT customer_id FROM orders);",o:["Zero righe","Ignora il NULL e funziona","Un errore","Tutti i clienti"],a:0,x:"x NOT IN (…, NULL) non è mai vero, perché il confronto con NULL dà sconosciuto. Usa NOT EXISTS, che non ha questo problema."},
-{t:"mc",q:"Come scrivi due CTE nella stessa query?",m:1,o:["WITH a AS (…), b AS (…) SELECT …","WITH a AS (…) WITH b AS (…) SELECT …","WITH a, b AS (…) SELECT …","CTE a AS (…); CTE b AS (…);"],a:0,x:"Un solo WITH, con le CTE separate da virgole. La seconda può leggere la prima."},
-{t:"mc",q:"Perché in un ETL si preferiscono le CTE alle sottoquery annidate?",o:["Per leggibilità: ogni passaggio ha un nome e si legge in ordine","Perché sono sempre più veloci","Perché salvano i dati su disco","Perché in Fabric sono obbligatorie"],a:0,x:"Di solito il motore le esegue come le sottoquery equivalenti. Se ti serve materializzare un risultato intermedio, usa una tabella temporanea."}]},
-
-{id:"s8",t:"Funzioni finestra",d:"ROW_NUMBER, RANK, LAG, totali progressivi",th:[
-"Una funzione finestra calcola su un gruppo di righe <b>senza collassarle</b>: ogni riga resta, e ottiene un valore in più.",
-"<code>OVER (PARTITION BY …)</code> definisce i gruppi, <code>ORDER BY</code> l'ordine dentro ciascun gruppo. Le più usate: <b>ROW_NUMBER</b>, <b>RANK</b>, <b>DENSE_RANK</b>, <b>LAG</b>/<b>LEAD</b> (riga precedente/successiva), <b>SUM() OVER</b>.",
-{c:"SELECT customer_id, order_date, amount,\n  ROW_NUMBER() OVER (PARTITION BY customer_id\n                     ORDER BY order_date DESC) AS rn,\n  SUM(amount) OVER (PARTITION BY customer_id\n                    ORDER BY order_date) AS running_total\nFROM orders;"}],ex:[
-{t:"bk",q:"Numera gli ordini di ogni cliente, dal più recente",w:["ROW_NUMBER()","OVER","(PARTITION BY","customer_id","ORDER BY","order_date DESC)"],z:["GROUP BY","order_date ASC)"],x:"PARTITION BY fa ripartire la numerazione per ogni cliente; DESC mette al numero 1 l'ordine più recente."},
-{t:"mc",q:"Punteggi 100, 90, 90, 80. Cosa restituisce RANK()?",o:["1, 2, 2, 4","1, 2, 2, 3","1, 2, 3, 4","1, 1, 2, 3"],a:0,x:"RANK lascia un buco dopo i pari merito. DENSE_RANK darebbe 1, 2, 2, 3; ROW_NUMBER 1, 2, 3, 4."},
-{t:"fl",q:"Importo dell'ordine precedente dello stesso cliente",c:"SELECT order_id, amount,\n  ___(amount) OVER (PARTITION BY customer_id\n                   ORDER BY order_date) AS prev_amount\nFROM orders;",o:["LAG","LEAD","PREV","FIRST"],a:0,x:"LAG guarda indietro, LEAD avanti. Per il primo ordine di ogni cliente il risultato è NULL."},
-{t:"mc",q:"Qual è la differenza tra GROUP BY e PARTITION BY?",o:["GROUP BY riduce a una riga per gruppo, PARTITION BY mantiene tutte le righe","Sono sinonimi","PARTITION BY funziona solo con le date","GROUP BY è più veloce, quindi va preferito sempre"],a:0,x:"Con PARTITION BY puoi mostrare accanto a ogni ordine il totale del suo cliente, senza perdere il dettaglio."},
-{t:"mc",q:"Totale progressivo delle vendite per data",m:1,o:["SUM(amount) OVER (ORDER BY order_date)","SUM(amount) GROUP BY order_date","RUNNING_SUM(amount)","SUM(amount) OVER (PARTITION BY order_date)"],a:0,x:"Con ORDER BY dentro OVER, la somma va dall'inizio fino alla riga corrente. PARTITION BY order_date invece sommerebbe ogni giorno separatamente."},
-{t:"mc",q:"Perché non puoi scrivere WHERE ROW_NUMBER() OVER (…) = 1?",o:["Le funzioni finestra si calcolano dopo il WHERE: serve una CTE o una sottoquery","Perché ROW_NUMBER parte da 0","Perché manca il GROUP BY","Si può fare, ma solo in Fabric"],a:0,x:"Calcoli rn in una CTE e filtri WHERE rn = 1 fuori. È lo schema standard per la deduplica: lo usi nella prossima unità."}]},
-
-{id:"s9",t:"SQL da data engineer",d:"Deduplica, MERGE, controlli qualità",th:[
-"<b>Deduplica</b>: numeri le righe con ROW_NUMBER per chiave, ordinando dalla più recente, e tieni rn = 1.",
-"<b>MERGE</b> fa l'upsert: aggiorna le righe che esistono già (WHEN MATCHED) e inserisce quelle nuove (WHEN NOT MATCHED BY TARGET).",
-{c:"WITH ranked AS (\n  SELECT *,\n    ROW_NUMBER() OVER (PARTITION BY customer_id\n                       ORDER BY updated_at DESC) AS rn\n  FROM stg_customer\n)\nSELECT *\nFROM ranked\nWHERE rn = 1;"},
-"<b>Controlli di qualità</b>: chiavi duplicate (GROUP BY … HAVING COUNT(*) &gt; 1), NULL nelle colonne obbligatorie, conteggi tra sorgente e destinazione."],ex:[
-{t:"fl",q:"Tieni solo l'ultima versione di ogni cliente",c:"WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY customer_id\n    ORDER BY updated_at DESC) AS rn\n  FROM stg_customer\n)\nSELECT * FROM ranked\nWHERE rn ___;",o:["= 1","> 1","= 0","IS NULL"],a:0,x:"Con ORDER BY updated_at DESC la riga più recente prende 1. Con rn > 1 otterresti i duplicati da scartare, utile per ispezionarli."},
-{t:"bk",q:"Trova i customer_id duplicati",w:["SELECT","customer_id","FROM","customers","GROUP BY","customer_id","HAVING","COUNT(*) > 1"],z:["WHERE","DISTINCT"],x:"È il primo controllo da fare su qualsiasi chiave prima di una JOIN o di una MERGE."},
-{t:"mc",q:"In una MERGE, cosa gestisce WHEN NOT MATCHED BY TARGET?",o:["Le righe nuove della sorgente, da inserire","Le righe da aggiornare","Le righe da cancellare dalla destinazione","Gli errori di conversione"],a:0,x:"NOT MATCHED BY TARGET vuol dire che la riga è nella sorgente ma non nella destinazione. NOT MATCHED BY SOURCE è il caso opposto, spesso usato per le cancellazioni."},
-{t:"fl",q:"Completa la MERGE",c:"MERGE dim_customer AS t\nUSING stg_customer AS s\n  ON t.customer_id = s.customer_id\nWHEN MATCHED THEN\n  ___ SET t.city = s.city\nWHEN NOT MATCHED BY TARGET THEN\n  INSERT (customer_id, city)\n  VALUES (s.customer_id, s.city);",o:["UPDATE","INSERT","DELETE","ALTER"],a:0,x:"Se la riga esiste già, aggiorni. Attenzione: se la sorgente ha chiavi duplicate, la MERGE va in errore. Prima si deduplica."},
-{t:"mc",q:"Riconciliazione: la sorgente ha 10.000 righe, la destinazione 10.240. Prima ipotesi?",o:["Una JOIN che moltiplica le righe per chiavi duplicate","Il database ha perso dei dati","COUNT(*) è impreciso","È un arrotondamento normale"],a:0,x:"Le righe in più quasi sempre vengono da un fan-out: una tabella di lookup con chiavi ripetute. Controlla i duplicati con GROUP BY … HAVING COUNT(*) > 1."},
-{t:"mc",q:"Qual è la differenza tra DELETE e TRUNCATE?",o:["TRUNCATE svuota tutta la tabella ed è più veloce; DELETE può filtrare con WHERE","Sono identici","DELETE cancella anche la struttura della tabella","TRUNCATE accetta un WHERE"],a:0,x:"Nei caricamenti full si usa spesso TRUNCATE + INSERT; in quelli incrementali DELETE con WHERE, oppure MERGE."}]}
-];
-
-/* ===== Contenuti: Python ===== */
-const PY=[
-{id:"p1",t:"Variabili e tipi",d:"int, float, str, bool, None",th:[
-"Una variabile è un nome che punta a un valore: <code>x = 5</code>. I tipi base sono <b>int</b> (interi), <b>float</b> (decimali), <b>str</b> (testo), <b>bool</b> (True/False) e <b>None</b> (nessun valore, come NULL in SQL).",
-"Per convertire da un tipo all'altro: <code>int(\"42\")</code>, <code>float(\"3.5\")</code>, <code>str(10)</code>. Con <code>type(x)</code> vedi il tipo.",
-{c:"rows = 1200\nprice = 9.99\ntable = \"sales\"\nis_loaded = False\nprint(type(price))"},
-"In Python contano le maiuscole e l'indentazione (gli spazi a inizio riga)."],ex:[
-{t:"mc",q:"Cosa restituisce type(3.0)?",m:1,o:["float","int","str","double"],a:0,x:"Il punto decimale lo rende un float, anche se il valore è intero."},
-{t:"mc",q:"Cosa stampa?",c:'x = "5"\ny = 2\nprint(x * y)',m:1,o:["55","10","Errore","7"],a:0,x:"x è una stringa: moltiplicare una stringa per un intero la ripete. Per ottenere 10 serve int(x) * y."},
-{t:"fl",q:"Converti la stringa in intero",c:'n = ___("42")',o:["int","integer","toInt","number"],a:0,x:"int() converte in intero. Leggendo dati da CSV o API ti capita continuamente."},
-{t:"mc",q:"Quale valore rappresenta 'nessun valore', come NULL in SQL?",m:1,o:["None","null","NaN","empty"],a:0,x:"None è il nulla di Python. In pandas i mancanti numerici diventano spesso NaN, ma il concetto è quello."},
-{t:"bk",q:"Calcola il prezzo IVA inclusa",w:["price_vat","=","price","*","1.22"],z:["==","+"],x:"Un solo = assegna, == confronta."},
-{t:"mc",q:"Quanto valgono 7 // 2 e 7 / 2?",m:1,o:["3 e 3.5","3.5 e 3","3 e 3","Errore"],a:0,x:"// è la divisione intera, / restituisce sempre un float. % dà il resto (7 % 2 = 1)."}]},
-
-{id:"p2",t:"Liste e cicli",d:"Indici, slicing, for, range",th:[
-"Una <b>lista</b> è una sequenza ordinata: <code>cities = [\"Roma\", \"Milano\"]</code>. L'indice parte da 0, <code>[-1]</code> è l'ultimo elemento, <code>[1:3]</code> prende dall'indice 1 al 3 escluso.",
-"Metodi utili: <code>append()</code>, <code>len()</code>, <code>sorted()</code>. Con <b>for</b> scorri gli elementi uno a uno; <code>range(n)</code> genera 0, 1, …, n-1.",
-{c:"files = [\"jan.csv\", \"feb.csv\"]\nfiles.append(\"mar.csv\")\nfor f in files:\n    print(\"Carico\", f)\nprint(len(files))"}],ex:[
-{t:"mc",q:"Cosa stampa?",c:"nums = [10, 20, 30, 40]\nprint(nums[1:3])",m:1,o:["[20, 30]","[10, 20, 30]","[20, 30, 40]","[10, 20]"],a:0,x:"Lo slicing include l'inizio ed esclude la fine: indici 1 e 2."},
-{t:"bk",q:"Stampa ogni città della lista",w:["for","c","in","cities:","print(c)"],z:["while","each"],x:"Il ciclo for prende un elemento alla volta e lo mette in c. Nel codice vero print(c) va a capo e rientra di 4 spazi."},
-{t:"fl",q:"Aggiungi Roma in fondo alla lista",c:'cities.___("Roma")',o:["append","add","push","insert"],a:0,x:"append aggiunge in coda. insert(i, x) richiede anche la posizione; add è dei set e push non esiste."},
-{t:"mc",q:"Con nums = [3, 6, 9], quanto vale nums[-1]?",m:1,o:["9","3","Errore","[9]"],a:0,x:"Gli indici negativi contano dalla fine: -1 è l'ultimo elemento."},
-{t:"mc",q:"Cosa stampa?",c:"total = 0\nfor n in [5, 10, 15]:\n    total += n\nprint(total)",m:1,o:["30","15","0","[5, 10, 15]"],a:0,x:"total += n è un modo breve per scrivere total = total + n. È un accumulatore, come un SUM."},
-{t:"mc",q:"Quali numeri genera range(3)?",m:1,o:["0, 1, 2","1, 2, 3","0, 1, 2, 3","3"],a:0,x:"Parte da 0 e si ferma prima di 3."}]},
-
-{id:"p3",t:"Dizionari",d:"Chiavi, valori, righe e JSON",th:[
-"Un <b>dizionario</b> associa chiavi a valori: <code>row = {\"id\": 7, \"city\": \"Roma\"}</code>. Leggi con <code>row[\"city\"]</code>; se la chiave potrebbe mancare usa <code>row.get(\"city\", default)</code>.",
-"Una lista di dizionari è come una tabella: ogni dizionario è una riga. È anche la forma tipica dei JSON che arrivano dalle API.",
-{c:"row = {\"id\": 7, \"city\": \"Roma\"}\nrow[\"country\"] = \"IT\"\nfor key, value in row.items():\n    print(key, value)"}],ex:[
-{t:"mc",q:"Cosa stampa?",c:'row = {"id": 7, "city": "Roma"}\nprint(row["city"])',m:1,o:["Roma","city","7","Errore"],a:0,x:"Fra parentesi quadre metti la chiave e ottieni il valore."},
-{t:"fl",q:"Leggi country, con 'IT' se la chiave manca",c:'country = row.___("country", "IT")',o:["get","find","read","fetch"],a:0,x:"get non va in errore se la chiave non c'è: restituisce il valore predefinito, o None se non ne indichi uno."},
-{t:"bk",q:"Scorri chiavi e valori",w:["for","k,","v","in","row.items():"],z:["row.keys():","each"],x:"items() restituisce coppie (chiave, valore); keys() solo le chiavi."},
-{t:"mc",q:"Cosa succede con row[\"email\"] se la chiave non esiste?",o:["KeyError","Restituisce None","Restituisce una stringa vuota","Crea la chiave"],a:0,x:"Con le parentesi quadre una chiave mancante dà errore; con .get() no."},
-{t:"mc",q:"Cosa ricorda una lista di dizionari come [{\"id\": 1}, {\"id\": 2}]?",o:["Le righe di una tabella, o un JSON da API","Una colonna","Una funzione","Un file CSV binario"],a:0,x:"Puoi passarla direttamente a pd.DataFrame(lista) e ottenere una tabella."},
-{t:"mc",q:"Cosa stampa?",c:'counts = {}\nfor c in ["a", "b", "a"]:\n    counts[c] = counts.get(c, 0) + 1\nprint(counts)',m:1,o:["{'a': 2, 'b': 1}","{'a': 1, 'b': 1}","['a', 'b']","Errore"],a:0,x:"È un conteggio per chiave, l'equivalente di GROUP BY con COUNT(*)."}]},
-
-{id:"p4",t:"Condizioni e funzioni",d:"if, elif, def, return",th:[
-"<b>if</b> / <b>elif</b> / <b>else</b> eseguono codice diverso a seconda di una condizione. Si combinano con <code>and</code>, <code>or</code>, <code>not</code>, <code>in</code>.",
-"Con <b>def</b> crei una funzione: un blocco riutilizzabile che riceve parametri e restituisce un valore con <b>return</b>. I parametri possono avere un valore predefinito.",
-{c:"def classify(amount, threshold=1000):\n    if amount >= threshold:\n        return \"big\"\n    elif amount >= 100:\n        return \"medium\"\n    return \"small\"\n\nprint(classify(250))"},
-"Sono falsi 0, \"\", [], {} e None: un if su questi valori non entra."],ex:[
-{t:"bk",q:"Funzione che restituisce il prezzo IVA inclusa",w:["def","vat(price):","return","price * 1.22"],z:["print","function"],x:"def nome(parametri): e poi return con il risultato. Nel codice vero il return va a capo e rientra."},
-{t:"mc",q:"Cosa stampa?",c:'def grade(score):\n    if score >= 90:\n        return "A"\n    elif score >= 70:\n        return "B"\n    return "C"\n\nprint(grade(75))',m:1,o:["B","A","C","None"],a:0,x:"75 non arriva a 90 ma è almeno 70: entra nell'elif. Un return esce subito dalla funzione."},
-{t:"fl",q:"Controlla se lo stato è uno dei due ammessi",c:'if status ___ ["paid", "shipped"]:\n    print("ok")',o:["in","==","IN","contains"],a:0,x:"in controlla l'appartenenza a una lista: è l'IN di SQL, ma in minuscolo."},
-{t:"mc",q:"Cosa restituisce una funzione senza return?",m:1,o:["None","0","Errore","Una stringa vuota"],a:0,x:"Restituisce sempre qualcosa: se manca return, è None."},
-{t:"mc",q:"Quale schema usa load(\"sales\")?",c:'def load(table, schema="dbo"):\n    return schema + "." + table',m:1,o:["dbo","sales","None","Errore: manca un argomento"],a:0,x:"Il parametro schema ha un valore predefinito, quindi puoi ometterlo: il risultato è 'dbo.sales'."},
-{t:"mc",q:"Cosa stampa?",c:'rows = 0\nif rows:\n    print("dati")\nelse:\n    print("vuoto")',m:1,o:["vuoto","dati","Errore","Niente"],a:0,x:"0 è falso. Lo schema if rows: si usa spesso per controllare che un caricamento abbia prodotto righe."}]},
-
-{id:"p5",t:"Stringhe e date",d:"f-string, split, datetime",th:[
-"Le <b>f-string</b> inseriscono variabili nel testo: <code>f\"Caricate {n} righe\"</code>. Metodi utili: <code>strip()</code>, <code>lower()</code>, <code>upper()</code>, <code>split(\",\")</code>, <code>replace()</code>, <code>startswith()</code>, <code>endswith()</code>.",
-"Per le date si usa il modulo <b>datetime</b>: <code>strptime</code> converte un testo in data (string parse time), <code>strftime</code> fa il contrario. <code>timedelta</code> somma giorni o ore.",
-{c:"from datetime import datetime, timedelta\n\nd = datetime.strptime(\"2026-01-31\", \"%Y-%m-%d\")\nnext_day = d + timedelta(days=1)\nprint(next_day.strftime(\"%d/%m/%Y\"))"}],ex:[
-{t:"fl",q:"Inserisci n nel messaggio",c:'msg = ___"Caricate {n} righe"',o:["f","s","r","b"],a:0,x:"La f davanti alle virgolette attiva la sostituzione di ciò che sta fra graffe. r serve per le stringhe 'raw' (utile per i percorsi Windows)."},
-{t:"mc",q:"Cosa restituisce \"a,b,c\".split(\",\")?",m:1,o:["['a', 'b', 'c']","'abc'","('a', 'b', 'c')","['a,b,c']"],a:0,x:"split spezza la stringa in una lista. L'operazione inversa è \",\".join(lista)."},
-{t:"mc",q:"Cosa restituisce \"  Roma \".strip().upper()?",m:1,o:["'ROMA'","'  ROMA '","'Roma'","Errore"],a:0,x:"I metodi si possono concatenare: prima toglie gli spazi ai lati, poi mette in maiuscolo. È un passaggio tipico di pulizia."},
-{t:"bk",q:"Converti il testo s in data",w:["d","=","datetime.strptime(s,",'"%Y-%m-%d")'],z:["datetime.strftime(s,","date("],x:"strptime legge (parse) un testo con il formato indicato; strftime scrive una data come testo."},
-{t:"mc",q:"Quanto vale date(2026, 1, 31) + timedelta(days=1)?",m:1,o:["date(2026, 2, 1)","date(2026, 1, 32)","Errore","date(2026, 1, 1)"],a:0,x:"timedelta gestisce da solo fine mese e anni bisestili."},
-{t:"mc",q:"Cosa restituisce \"sales_2026.csv\".endswith(\".csv\")?",m:1,o:["True","False","'.csv'","Errore"],a:0,x:"Restituisce un booleano, comodo per filtrare i file di una cartella."}]},
-
-{id:"p6",t:"pandas: le basi",d:"DataFrame, colonne, filtri",th:[
-"<b>pandas</b> è la libreria per lavorare con tabelle in Python. Un <b>DataFrame</b> è una tabella, una <b>Series</b> una singola colonna.",
-"<code>df[\"col\"]</code> prende una colonna (Series), <code>df[[\"a\", \"b\"]]</code> più colonne (DataFrame). I filtri usano maschere booleane; per combinarle servono <code>&amp;</code> e <code>|</code>, con le parentesi.",
-{c:"import pandas as pd\n\ndf = pd.read_csv(\"orders.csv\")\nprint(df.shape)\nbig_paid = df[(df[\"amount\"] > 100) & (df[\"status\"] == \"paid\")]\nbig_paid[[\"order_id\", \"amount\"]].head()"},
-"<code>df.loc[condizione, colonne]</code> filtra righe e sceglie colonne in un colpo solo."],ex:[
-{t:"bk",q:"Leggi il file sales.csv in un DataFrame",w:["df","=","pd.read_csv(",'"sales.csv")'],z:["pd.open(","read("],x:"Esistono anche read_excel, read_parquet e read_json; in Fabric spesso leggerai tabelle Delta con Spark."},
-{t:"mc",q:"df.shape restituisce (1000, 8). Cosa significa?",o:["1.000 righe e 8 colonne","8 righe e 1.000 colonne","1.000 valori nulli","8 file letti"],a:0,x:"shape è una coppia (righe, colonne): il primo controllo da fare dopo una lettura."},
-{t:"fl",q:"Ordini pagati E sopra i 100 €",c:'paid_big = df[(df["status"] == "paid") ___ (df["amount"] > 100)]',o:["&","and","&&","AND"],a:0,x:"Su intere colonne servono & (e) e | (o). and dà errore perché non sa trasformare una colonna intera in un solo True o False."},
-{t:"mc",q:"Che differenza c'è tra df[[\"name\", \"city\"]] e df[\"name\"]?",o:["Il primo è un DataFrame con 2 colonne, il secondo una Series","Nessuna","Il primo dà errore","Il secondo restituisce l'indice"],a:0,x:"Doppie parentesi: lista di colonne, quindi DataFrame. Singole: una colonna, quindi Series."},
-{t:"mc",q:"Qual è l'equivalente di SELECT name FROM customers WHERE city = 'Roma'?",m:1,o:['df.loc[df["city"] == "Roma", "name"]','df.select("name").where(city="Roma")','df["name"] == "Roma"','df.loc["Roma", "name"]'],a:0,x:"loc[righe, colonne]: le righe con una condizione, le colonne per nome."},
-{t:"mc",q:"Perché servono le parentesi in (df.a > 1) & (df.b < 5)?",o:["& ha precedenza più alta di > e <","Per stile, non cambiano nulla","Perché pandas le richiede sempre","Per convertire in booleano"],a:0,x:"Senza parentesi Python calcola prima 1 & df.b, e il confronto che ne risulta va in errore."}]},
-
-{id:"p7",t:"pandas: aggregare e unire",d:"groupby, agg, merge, sort",th:[
-"<code>groupby</code> + funzione è il GROUP BY di pandas. Con <code>agg</code> calcoli più metriche con nomi a scelta. <code>reset_index()</code> riporta la chiave di gruppo a colonna normale.",
-"<code>pd.merge(a, b, on=\"key\", how=\"left\")</code> è la JOIN: how può essere \"inner\", \"left\", \"right\" o \"outer\".",
-{c:"summary = (orders\n    .groupby(\"customer_id\")\n    .agg(total=(\"amount\", \"sum\"),\n         n_orders=(\"order_id\", \"count\"))\n    .reset_index()\n    .sort_values(\"total\", ascending=False))\n\nfull = pd.merge(summary, customers, on=\"customer_id\", how=\"left\")"}],ex:[
-{t:"bk",q:"Totale importi per città",w:["df",'.groupby("city")','["amount"]',".sum()"],z:[".count()",'.group("city")'],j:"",x:"Raggruppa, scegli la colonna, aggrega: equivale a SELECT city, SUM(amount) … GROUP BY city."},
-{t:"fl",q:"Tieni tutti gli ordini, anche quelli senza cliente in anagrafica",c:'full = pd.merge(orders, customers,\n                on="customer_id", how=___)',o:['"left"','"inner"','"outer"','"cross"'],a:0,x:"orders è a sinistra: con 'left' nessun ordine si perde, e i dati cliente mancanti diventano NaN."},
-{t:"mc",q:"A cosa equivale df[\"city\"].value_counts()?",o:["SELECT city, COUNT(*) … GROUP BY city ORDER BY COUNT(*) DESC","SELECT COUNT(DISTINCT city)","SELECT DISTINCT city","SELECT SUM(city)"],a:0,x:"Conta le occorrenze di ogni valore e le ordina dalla più frequente. Utilissima per esplorare."},
-{t:"mc",q:"Cosa produce .agg(total=(\"amount\", \"sum\"), n=(\"order_id\", \"count\"))?",o:["Una riga per gruppo con le colonne total e n","Due DataFrame separati","Una sola riga totale","Un errore"],a:0,x:"È la named aggregation: ogni argomento è nome_colonna=(colonna_sorgente, funzione)."},
-{t:"mc",q:"Dopo un groupby, city è diventata l'indice. Come la riporti a colonna?",m:1,o:["reset_index()","set_index()","to_column()","drop_index()"],a:0,x:"Puoi anche usare groupby(..., as_index=False) per non spostarla nell'indice."},
-{t:"fl",q:"Ordina dal più grande al più piccolo",c:'df.sort_values("amount", ascending=___)',o:["False","True",'"desc"',"0"],a:0,x:"Il predefinito è crescente; ascending=False lo inverte."}]},
-
-{id:"p8",t:"pandas: pulire i dati",d:"NaN, duplicati, tipi, date",th:[
-"Valori mancanti: <code>isna()</code> li trova, <code>fillna()</code> li sostituisce, <code>dropna()</code> elimina le righe che li contengono.",
-"Duplicati: <code>drop_duplicates(subset=[…], keep=\"last\")</code>. Tipi: <code>astype()</code>, <code>pd.to_datetime()</code>, <code>pd.to_numeric(errors=\"coerce\")</code>. Testo: <code>.str.strip()</code>, <code>.str.lower()</code>.",
-{c:"print(df.isna().sum())\ndf[\"city\"] = df[\"city\"].fillna(\"Unknown\").str.strip()\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"])\ndf = df.drop_duplicates(subset=[\"order_id\"], keep=\"last\")"}],ex:[
-{t:"mc",q:"Come conti i valori mancanti di ogni colonna?",m:1,o:["df.isna().sum()","df.count_nulls()","df.null()","len(df.isna())"],a:0,x:"isna() restituisce True/False per ogni cella; sum() conta i True colonna per colonna."},
-{t:"fl",q:"Deduplica tenendo l'ultima riga per cliente",c:'df = df.drop_duplicates(subset=["customer_id"],\n                        keep=___)',o:['"last"','"first"',"False",'"max"'],a:0,x:"keep='last' tiene l'ultima occorrenza nell'ordine attuale: prima ordina per data di aggiornamento. Con keep=False elimini tutte le copie."},
-{t:"bk",q:"Converti order_date in data",w:['df["order_date"]',"=","pd.to_datetime(",'df["order_date"])'],z:["pd.to_date(",".astype(date)"],x:"to_datetime riconosce molti formati; con format=\"%d/%m/%Y\" eviti ambiguità tra giorno e mese."},
-{t:"mc",q:"df[\"city\"].fillna(\"Unknown\") equivale in SQL a…",m:1,o:["COALESCE(city, 'Unknown')","WHERE city IS NULL","NULLIF(city, 'Unknown')","DELETE WHERE city IS NULL"],a:0,x:"Sostituisce i mancanti con un valore predefinito, senza eliminare righe."},
-{t:"mc",q:"Cosa fa df.dropna() senza argomenti?",o:["Elimina ogni riga con almeno un valore mancante, in qualsiasi colonna","Elimina le colonne vuote","Sostituisce i NaN con 0","Niente: modifica una copia"],a:0,x:"È drastico: spesso si usa dropna(subset=[\"col\"]) per guardare solo le colonne obbligatorie."},
-{t:"mc",q:"Perché df[\"amount\"].astype(float) fallisce sul valore \"1.234,50\"?",o:["È in formato italiano: punto per le migliaia, virgola per i decimali","Perché è un numero troppo grande","Perché float non accetta decimali","Perché manca il simbolo €"],a:0,x:"Togli i punti e cambia la virgola in punto con .str.replace, oppure in read_csv usa decimal=\",\" e thousands=\".\"."}]},
-
-{id:"p9",t:"Python nel lavoro coi dati",d:"Comprehension, JSON, file",th:[
-"La <b>list comprehension</b> crea una lista in una riga: <code>[x * 2 for x in nums if x &gt; 0]</code>. Si legge così: prendi x*2, per ogni x di nums, se x &gt; 0.",
-"<b>json</b>: <code>json.loads(testo)</code> converte da testo a dizionario, <code>json.dumps(obj)</code> il contrario. <b>with open(…) as f</b> apre un file e lo chiude da solo. <code>enumerate</code> e <code>zip</code> aiutano nei cicli.",
-{c:"import json\n\nwith open(\"config.json\") as f:\n    config = json.load(f)\n\ntables = [t[\"name\"] for t in config[\"tables\"] if t[\"active\"]]\nfor i, name in enumerate(tables, start=1):\n    print(i, name)"}],ex:[
-{t:"mc",q:"Cosa restituisce?",c:"[n * 2 for n in [1, 2, 3] if n > 1]",m:1,o:["[4, 6]","[2, 4, 6]","[1, 2, 3]","[2, 3]"],a:0,x:"Il filtro scarta 1; poi raddoppia 2 e 3."},
-{t:"bk",q:"Lista dei nomi in maiuscolo",w:["[n.upper()","for","n","in","names]"],z:["if","each"],x:"Prima l'espressione, poi il for: [espressione for elemento in lista]."},
-{t:"fl",q:"Da testo JSON a dizionario",c:"import json\ndata = json.___(text)",o:["loads","dumps","parse","read"],a:0,x:"loads = load string, da testo a oggetto. dumps fa il contrario. Senza la s, load e dump lavorano direttamente sui file."},
-{t:"mc",q:"Perché si usa with open(…) as f:?",o:["Chiude il file automaticamente, anche se c'è un errore","È più veloce","Serve per i file grandi","Converte il file in UTF-8"],a:0,x:"È un context manager: all'uscita dal blocco libera la risorsa. Vale anche per le connessioni ai database."},
-{t:"mc",q:"Cosa stampa?",c:'for i, col in enumerate(["id", "name"]):\n    print(i, col)',m:1,o:["0 id / 1 name","1 id / 2 name","id 0 / name 1","Errore"],a:0,x:"enumerate restituisce coppie (posizione, elemento) a partire da 0, oppure dal valore di start=…"},
-{t:"mc",q:"Cosa restituisce dict(zip([\"a\", \"b\"], [1, 2]))?",m:1,o:["{'a': 1, 'b': 2}","[('a', 1), ('b', 2)]","{'a': 'b', 1: 2}","Errore"],a:0,x:"zip accoppia due liste elemento per elemento: utile per esempio per abbinare i nomi delle colonne ai valori."}]}
-];
-
-/* ===== Il giallo ===== */
-const MY=[
-{id:"m1",t:"La notte del furto",req:"s2",lang:"sql",story:[
-"Nella notte del 13 di Brumaio la <b>Corona di Valdoro</b> è sparita dalla Torre dei Tesori. La runa d'allarme si è accesa alle <b>23:10</b>.",
-"<span class=who>Capitano Brina:</span> «Tu sei l'archivista. Il Registro Incantato annota ogni passaggio dalle porte della città. Trovami chi è entrato nella torre prima dell'allarme.»",
-"Tabella: <code>gate_log(resident_id, gate, entry_time, exit_time)</code>. Gli orari sono testi come '22:05'."],
-ex:{t:"fl",q:"Chi è passato dalla porta della torre tra le 22:00 e le 23:10?",c:"SELECT resident_id, entry_time, exit_time\nFROM gate_log\nWHERE gate = 'tower'\n  ___ entry_time BETWEEN '22:00' AND '23:10';",o:["AND","OR","WHERE","HAVING"],a:0,x:"Devono valere entrambe le condizioni, quindi AND. Con OR otterresti tutti i passaggi dalla torre più tutti quelli in quella fascia oraria, da qualsiasi porta."},
-res:{c:["resident_id","entry_time","exit_time"],r:[[31,"22:05",null],[12,"22:14","22:41"],[27,"22:30","22:52"],[44,"22:58",null]]},
-clue:"Quattro visitatori, ma il registro conosce solo numeri. Servono dei nomi."},
-
-{id:"m2",t:"Volti e nomi",req:"s5",lang:"sql",story:[
-"L'anagrafe di Valdoro è nella tabella <code>residents(resident_id, name, race, guild)</code>.",
-"<span class=who>Capitano Brina:</span> «Numeri, numeri… Io arresto persone, archivista. Collega i due registri.»"],
-ex:{t:"mc",q:"Cosa va al posto del commento per ottenere nome e gilda?",c:"SELECT r.name, r.guild, g.entry_time\nFROM gate_log g\n-- ?\nWHERE g.gate = 'tower'\n  AND g.entry_time BETWEEN '22:00' AND '23:10';",m:1,o:["JOIN residents r ON r.resident_id = g.resident_id","JOIN residents r ON r.name = g.gate","JOIN residents r","UNION residents r"],a:0,x:"La chiave in comune è resident_id. Senza ON la JOIN non è valida, e UNION impila righe invece di affiancarle."},
-res:{c:["name","guild","entry_time"],r:[["Bram Fosco","Guardia della Torre","22:05"],["Orin Pietrafonda","Gilda dei Fabbri","22:14"],["Lyra Ventosa","Gilda dei Cartografi","22:30"],["Sefi Malacorda","Gilda dei Menestrelli","22:58"]]},
-clue:"Una guardia, un fabbro nanico, una cartografa elfica e una menestrella. Orin e Lyra sono usciti prima delle 23:10. Bram e Sefi non risultano mai usciti."},
-
-{id:"m3",t:"Alibi al Drago Ubriaco",req:"p6",lang:"py",story:[
-"<span class=who>Capitano Brina:</span> «Orin e Lyra sono usciti presto, ma potrebbero essere rientrati da una finestra. L'oste del Drago Ubriaco tiene i conti su pergamene: le ho fatte copiare in un file.»",
-"Hai caricato le pergamene in un DataFrame <code>tabs</code> con le colonne name, time e item."],
-ex:{t:"fl",q:"Chi era in taverna tra le 23:00 e le 23:20?",c:'at_tavern = tabs[(tabs["time"] >= "23:00")\n                 ___ (tabs["time"] <= "23:20")]',o:["&","and","|","+"],a:0,x:"Servono entrambe le condizioni, quindi &, e ognuna tra parentesi. Con | ogni riga soddisfa almeno una delle due condizioni, quindi otterresti tutto il registro."},
-res:{c:["name","time","item"],r:[["Orin Pietrafonda","23:04","birra scura ×3"],["Lyra Ventosa","23:06","idromele"],["Orin Pietrafonda","23:15","birra scura ×2"],["Lyra Ventosa","23:18","stufato"]]},
-clue:"Quando la runa si è accesa, Orin e Lyra erano dall'altra parte della città a cenare. Restano Bram e Sefi."},
-
-{id:"m4",t:"Le voci del cortile",req:"s4",lang:"sql",story:[
-"Le guardie hanno raccolto le testimonianze di chi era al castello. Tabella: <code>statements(witness, about, place, time)</code>.",
-"<span class=who>Capitano Brina:</span> «Voglio sapere di chi parlano i testimoni, e quante volte.»"],
-ex:{t:"bk",q:"Conta quante testimonianze riguardano ciascun sospettato",w:["SELECT","about,","COUNT(*) AS mentions","FROM","statements","GROUP BY","about"],z:["WHERE","ORDER"],x:"Una riga per sospettato, con il numero di testimonianze che lo riguardano."},
-res:{c:["about","mentions"],r:[["Sefi Malacorda",3],["Bram Fosco",1]]},
-clue:"Tre testimoni hanno sentito il liuto di Sefi nel cortile dalle 23:00 alle 23:30: suonava alla festa del Capitano. Su Bram c'è una sola frase: «Era al suo posto di guardia, come sempre.» Una sola voce, però."},
-
-{id:"m5",t:"Il giro di ronda",req:"s8",lang:"sql",story:[
-"Le guardie timbrano un sigillo a ogni punto di controllo, circa ogni 10 minuti. Tabella: <code>guard_rounds(guard_id, checkpoint, scan_time)</code>, dove scan_time è un orario.",
-"<span class=who>Capitano Brina:</span> «Bram è il mio uomo più fidato. Dimostrami che ha fatto il suo giro.»"],
-ex:{t:"mc",q:"Quale espressione calcola i minuti passati dal sigillo precedente della stessa guardia?",m:1,o:["DATEDIFF(minute, LAG(scan_time) OVER (PARTITION BY guard_id ORDER BY scan_time), scan_time)","DATEDIFF(minute, LEAD(scan_time) OVER (PARTITION BY guard_id ORDER BY scan_time), scan_time)","DATEDIFF(minute, LAG(scan_time) OVER (ORDER BY guard_id), scan_time)","DATEDIFF(minute, MIN(scan_time), scan_time) GROUP BY guard_id"],a:0,x:"LAG prende la riga precedente; PARTITION BY guard_id evita di confrontare sigilli di guardie diverse; ORDER BY scan_time stabilisce cosa vuol dire 'precedente'."},
-res:{c:["guard_id","checkpoint","scan_time","gap_min"],r:[[31,"Scalone","22:40",10],[31,"Bastione","22:50",10],[31,"Ponte","23:31",41],[31,"Scalone","23:41",10]]},
-clue:"Tra le 22:50 e le 23:31 Bram non ha timbrato nessun sigillo: 41 minuti di buio, proprio intorno all'allarme."},
-
-{id:"m6",t:"La chiave della cripta",req:"p9",lang:"py",story:[
-"La porta della cripta registra ogni chiave che la apre. Il tesoriere ti consegna il registro come lista di dizionari.",
-"<span class=who>Tesoriere Aldo:</span> «Le chiavi sono tre: la mia, quella del Capitano e quella della guardia di turno.»"],
-ex:{t:"mc",q:"Cosa stampa?",c:'vault_log = [\n    {"key": "K-07", "time": "21:15"},\n    {"key": "K-31", "time": "23:08"},\n    {"key": "K-12", "time": "23:52"},\n]\nkeys_at_alarm = [e["key"] for e in vault_log\n                 if "23:00" <= e["time"] <= "23:10"]\nprint(keys_at_alarm)',m:1,o:["['K-31']","['K-07', 'K-31']","['K-31', 'K-12']","[]"],a:0,x:"Solo l'apertura delle 23:08 cade nella finestra. Python permette confronti concatenati come a <= x <= b."},
-res:{c:["key","owner","note"],r:[["K-07","Tesoriere Aldo","apertura di routine"],["K-31","Bram Fosco","guardia di turno"],["K-12","Capitano Brina","ispezione dopo l'allarme"]]},
-clue:"Alle 23:08, due minuti prima dell'allarme, la cripta è stata aperta con la chiave K-31."},
-
-{id:"m7",t:"L'accusa",req:null,lang:"sql",story:[
-"Il Capitano raduna tutti nella sala grande. Hai davanti i risultati di ogni interrogazione al registro.",
-"<span class=who>Capitano Brina:</span> «Archivista, a te la parola. Chi ha preso la Corona di Valdoro?»"],
-ex:{t:"mc",q:"Chi è il colpevole?",o:["Bram Fosco, la guardia","Sefi Malacorda, la menestrella","Orin Pietrafonda, il fabbro","Lyra Ventosa, la cartografa"],a:0,x:"Orin e Lyra erano in taverna. Sefi aveva tre testimoni in cortile. Bram ha un buco di 41 minuti nella ronda, non è mai uscito dalla torre e la sua chiave ha aperto la cripta alle 23:08."},
-res:null,
-clue:"Bram crolla: la Corona era nascosta nella rastrelliera delle armature, in attesa che si calmassero le acque. Caso risolto, archivista."}
-];
-
-/* ===== Stato ===== */
+/* ===== Stato (stessa chiave della prima versione, così i progressi restano) ===== */
 const K="rpr-v1";
 let L={done:{},xp:0,streak:0,last:"",err:[],myst:{},track:"sql"};
 try{const s=JSON.parse(localStorage.getItem(K));if(s&&typeof s==="object")L=Object.assign(L,s)}catch(e){}
+if(!TR.some(t=>t.k===L.track))L.track="sql";
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
 const $=s=>document.querySelector(s);
 const app=$("#app"),sheet=$("#sheet"),nav=$("#nav");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const ALL=SQL.map(u=>(u.lang="sql",u)).concat(PY.map(u=>(u.lang="py",u)));
-const unitById=id=>ALL.find(u=>u.id===id);
 
-const KW={sql:new Set("SELECT FROM WHERE AND OR NOT IN IS NULL AS ORDER BY GROUP HAVING JOIN LEFT RIGHT INNER OUTER CROSS ON DISTINCT TOP LIMIT CASE WHEN THEN ELSE END WITH OVER PARTITION ASC DESC BETWEEN LIKE EXISTS MERGE USING MATCHED UPDATE SET INSERT INTO VALUES DELETE TRUNCATE TARGET SOURCE COUNT SUM AVG MIN MAX COALESCE ROW_NUMBER RANK DENSE_RANK LAG LEAD YEAR DATEDIFF DATEADD".split(" ")),
-py:new Set("def return if elif else for in while import from as and or not None True False with print len range".split(" "))};
+const W=s=>new Set(s.split(" "));
+const KW={sql:W("SELECT FROM WHERE AND OR NOT IN IS NULL AS ORDER BY GROUP HAVING JOIN LEFT RIGHT INNER OUTER FULL CROSS ON DISTINCT TOP LIMIT OFFSET FETCH NEXT ROWS ONLY CASE WHEN THEN ELSE END WITH OVER PARTITION ASC DESC BETWEEN LIKE EXISTS MERGE USING MATCHED UPDATE SET INSERT INTO VALUES DELETE TRUNCATE TABLE TARGET SOURCE UNION ALL EXCEPT COUNT SUM AVG MIN MAX ROUND COALESCE NULLIF CAST TRY_CAST ROW_NUMBER RANK DENSE_RANK NTILE LAG LEAD FIRST_VALUE YEAR DATEDIFF DATEADD DATENAME GETDATE PRECEDING CURRENT ROW CREATE ALTER PROCEDURE BEGIN TRY CATCH THROW EXEC DECLARE TRANSACTION COMMIT DATE DECIMAL"),
+py:W("def return if elif else for in while import from as and or not None True False with lambda try except print len range sum"),
+dax:W("CALCULATE SUM SUMX DIVIDE AVERAGE AVERAGEX COUNTROWS COUNT DISTINCTCOUNT ALL REMOVEFILTERS KEEPFILTERS FILTER RELATED VALUES VAR RETURN IF TRUE FALSE USERELATIONSHIP CROSSFILTER TREATAS TOTALYTD DATESYTD SAMEPERIODLASTYEAR DATEADD DATESINPERIOD CALENDAR CALENDARAUTO ADDCOLUMNS DATE YEAR MONTH FORMAT MAX MIN USERPRINCIPALNAME Both"),
+m:W("let in each type number if then else true false null and or not")};
 const RX=/(___)|('[^'\n]*'|"[^"\n]*")|(--[^\n]*)|(\b[A-Za-z_]\w*\b)|(\b\d+(?:\.\d+)?\b)|([\s\S])/g;
-function hl(code,lang){const kw=KW[lang]||KW.sql;return code.replace(RX,(m,b,s,cm,w,n)=>{if(b)return '<span class="slot" id="slot">&nbsp;</span>';if(s)return '<span class="s">'+esc(s)+'</span>';if(cm)return '<span class="n">'+esc(cm)+'</span>';if(w)return kw.has(w)?'<span class="k">'+w+'</span>':esc(w);if(n)return '<span class="n">'+n+'</span>';return esc(m)})}
+function hl(code,lang){const kw=KW[lang]||KW.sql;return code.replace(RX,(m,b,s,cm,w,n)=>{if(b)return '<span class="slot" id="slot">&nbsp;</span>';if(s)return '<span class="s">'+esc(s)+'</span>';if(cm&&lang==="sql")return '<span class="n">'+esc(cm)+'</span>';if(cm)return esc(cm);if(w)return kw.has(w)?'<span class="k">'+w+'</span>':esc(w);if(n)return '<span class="n">'+n+'</span>';return esc(m)})}
 const pre=(c,l)=>'<pre class="code">'+hl(c,l)+'</pre>';
+const langName=l=>({sql:"SQL",py:"Python",dax:"DAX",m:"Power Query M"})[l]||"";
 
 /* ===== Navigazione ===== */
 let view="home",S=null;
 function setNav(show){nav.style.display=show?"grid":"none";nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===view))}
-function accent(k){document.body.className=k}
-nav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;({home,review,myst})[b.dataset.v]()});
-const top_=()=>`<header class="top"><span class="brand">DataLearn</span>
+function accent(cls,game){document.body.className=cls;document.body.style.cssText=game?"--ac:"+game.c+";--acd:"+game.cd+";--on:#fff":""}
+nav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;({home,review,games})[b.dataset.v]()});
+const top_=()=>`<header class="top"><span class="brand">${MARK}DataLearn</span>
 <span class="pill" title="Giorni consecutivi"><svg viewBox="0 0 24 24"><path fill="#ff9600" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-9z"/></svg>${L.streak}</span>
 <span class="pill" title="Punti esperienza"><svg viewBox="0 0 24 24"><path fill="#ffc800" d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>${L.xp} XP</span></header>`;
 
-function home(){view="home";S=null;hideSheet();accent(L.track==="py"?"py":"");setNav(true);
-const units=L.track==="py"?PY:SQL;const cur=units.findIndex(u=>!L.done[u.id]);const nDone=units.filter(u=>L.done[u.id]).length;
+function home(){view="home";S=null;hideSheet();const tr=trackOf(L.track);accent("t-"+tr.k);setNav(true);
+const units=tr.u;const cur=units.findIndex(u=>!L.done[u.id]);const nDone=units.filter(u=>L.done[u.id]).length;
 const offs=[0,40,60,40,0,-40,-60,-40];
-app.innerHTML=top_()+`<div class="tabs"><button class="tab s ${L.track==="sql"?"on":""}" data-t="sql">SQL</button><button class="tab p ${L.track==="py"?"on":""}" data-t="py">Python</button></div>
-<div class="hero"><div><h2>${cur<0?"Percorso completato":"Unità "+(cur+1)+" · "+esc(units[cur].t)}</h2><p>${nDone} di ${units.length} unità completate</p></div>${cur<0?"":'<button class="go" id="cont">Continua</button>'}</div>
+app.innerHTML=top_()+`<div class="tabs">${TR.map(t=>`<button class="tab t-${t.k} ${t.k===tr.k?"on":""}" data-t="${t.k}">${t.n}</button>`).join("")}</div>
+<div class="hero"><div><h2>${cur<0?"Percorso "+tr.n+" completato":"Unità "+(cur+1)+" · "+esc(units[cur].t)}</h2><p>${nDone} di ${units.length} unità completate</p></div>${cur<0?"":'<button class="go" id="cont">Continua</button>'}</div>
 <div class="path">${units.map((u,i)=>{const st=L.done[u.id]?"done":(i===cur?"cur":"lock");return `<button class="node ${st}" data-u="${u.id}" style="transform:translateX(${offs[i%8]}px)" ${st==="lock"?"aria-disabled=true":""}><span class="dot">${st==="done"?"✓":i+1}</span><b>${esc(u.t)}</b><small>${esc(u.d)}</small></button>`}).join("")}</div>`;
 app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{L.track=b.dataset.t;save();home()});
 const c=$("#cont");if(c)c.onclick=()=>theory(units[cur]);
 app.querySelectorAll(".node").forEach(b=>b.onclick=()=>{if(b.classList.contains("lock"))return;theory(unitById(b.dataset.u))});
 scrollTo(0,0)}
 
-function theory(u){view="lesson";accent(u.lang==="py"?"py":"");setNav(false);
-const i=(u.lang==="py"?PY:SQL).indexOf(u)+1;
+function theory(u){view="lesson";accent("t-"+u.tk);setNav(false);const tr=trackOf(u.tk);
+const i=tr.u.indexOf(u)+1;
 app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:0"></i></div></div>
-<section class="th"><p class="eb">${u.lang==="py"?"Python":"SQL"} · unità ${i} · teoria</p><h1>${esc(u.t)}</h1>${u.th.map(x=>typeof x==="string"?"<p>"+x+"</p>":pre(x.c,u.lang)).join("")}</section>
+<section class="th"><p class="eb">${tr.n} · unità ${i} · teoria</p><h1>${esc(u.t)}</h1>${u.th.map(x=>typeof x==="string"?"<p>"+x+"</p>":pre(x.c,x.l||u.lang)).join("")}</section>
 <div class="foot"><div><button class="btn" id="go">Inizia gli esercizi</button></div></div><div style="height:90px"></div>`;
-$("#quit").onclick=home;$("#go").onclick=()=>start(u.ex.map((ex,k)=>({ex,lang:u.lang,id:u.id+":"+k})),"unit",u);scrollTo(0,0)}
+$("#quit").onclick=home;$("#go").onclick=()=>start(u.ex.map((ex,k)=>({ex,lang:ex.l||u.lang,id:u.id+":"+k,tk:u.tk})),"unit",u);scrollTo(0,0)}
 
 /* ===== Esercizi ===== */
 function mount(ex,lang,root,ready){
-let sel=null;const head=ex.c?pre(ex.c,lang):"";
+let sel=null;const head=ex.c?pre(ex.c,lang):"";const lock=()=>root.querySelectorAll("button").forEach(b=>b.disabled=true);
 if(ex.t==="mc"){const ord=shuffle(ex.o.map((_,i)=>i));
 root.innerHTML=head+'<div class="opts">'+ord.map(i=>`<button class="opt${ex.m?" mono":""}" data-i="${i}">${esc(ex.o[i])}</button>`).join("")+"</div>";
 root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{root.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.i;ready(true)});
-return{ok:()=>sel===ex.a,ans:()=>ex.m?pre(ex.o[ex.a],lang):"<p><b>"+esc(ex.o[ex.a])+"</b></p>",lock:()=>root.querySelectorAll("button").forEach(b=>b.disabled=true)}}
+return{ok:()=>sel===ex.a,ans:()=>ex.m?pre(ex.o[ex.a],lang):"<p><b>"+esc(ex.o[ex.a])+"</b></p>",lock}}
 if(ex.t==="fl"){const ord=shuffle(ex.o.map((_,i)=>i));
 root.innerHTML=head+'<div class="chips">'+ord.map(i=>`<button class="chip" data-i="${i}">${esc(ex.o[i])}</button>`).join("")+"</div>";
 const slot=root.querySelector("#slot");
 root.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{root.querySelectorAll(".chip").forEach(o=>o.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.i;if(slot)slot.textContent=ex.o[sel];ready(true)});
-return{ok:()=>sel===ex.a,ans:()=>pre(ex.c.replace("___",ex.o[ex.a]),lang),lock:()=>root.querySelectorAll("button").forEach(b=>b.disabled=true)}}
-/* blocchetti */
-const toks=shuffle(ex.w.concat(ex.z||[]).map((t,i)=>({t,i})));const picked=[];
+return{ok:()=>sel===ex.a,ans:()=>pre(ex.c.replace("___",ex.o[ex.a]),lang),lock}}
+const all=ex.w.concat(ex.z||[]);const toks=shuffle(all.map((t,i)=>({t,i})));const picked=[];
 root.innerHTML='<div class="ans" id="ans" aria-label="La tua risposta"></div><div class="bank">'+toks.map(o=>`<button class="tile" data-i="${o.i}">${esc(o.t)}</button>`).join("")+"</div>";
-const all=ex.w.concat(ex.z||[]);const ansEl=root.querySelector("#ans");
+const ansEl=root.querySelector("#ans");
 const draw=()=>{ansEl.innerHTML=picked.map(i=>`<button class="tile" data-i="${i}">${esc(all[i])}</button>`).join("");root.querySelectorAll(".bank .tile").forEach(b=>b.classList.toggle("used",picked.includes(+b.dataset.i)));ready(picked.length>0)};
 root.querySelector(".bank").onclick=e=>{const b=e.target.closest(".tile");if(!b||b.disabled)return;const i=+b.dataset.i;if(!picked.includes(i)){picked.push(i);draw()}};
 ansEl.onclick=e=>{const b=e.target.closest(".tile");if(!b||b.disabled)return;const i=+b.dataset.i;picked.splice(picked.indexOf(i),1);draw()};
-return{ok:()=>picked.length===ex.w.length&&picked.every((i,k)=>all[i]===ex.w[k]),ans:()=>pre(ex.w.join(ex.j??" "),lang),lock:()=>root.querySelectorAll("button").forEach(b=>b.disabled=true)}}
+return{ok:()=>picked.length===ex.w.length&&picked.every((i,k)=>all[i]===ex.w[k]),ans:()=>pre(ex.w.join(ex.j??" "),lang),lock}}
 
 function start(items,mode,unit){view="lesson";setNav(false);S={q:items.slice(),i:0,tot:items.length,first:0,solved:0,miss:new Set(),mode,unit};step()}
-function step(){const it=S.q[S.i];accent(it.lang==="py"?"py":"");
+function step(){const it=S.q[S.i];accent("t-"+it.tk);
 app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:${Math.round(S.solved/S.tot*100)}%"></i></div></div>
 <section class="ex">${S.miss.has(it.id)&&S.i>=S.tot?'<p class="eb">Riproviamo</p>':""}<p class="q">${esc(it.ex.q)}</p><div id="exb"></div></section>
 <div class="foot"><div><button class="btn" id="chk" disabled>Controlla</button></div></div><div style="height:100px"></div>`;
@@ -488,57 +243,57 @@ ${S.miss.size?`<p class="mut">${S.miss.size} esercizi sono finiti nel ripasso.</
 $("#go").onclick=S.mode==="review"?review:home}
 
 /* ===== Ripasso ===== */
-function review(){view="review";S=null;hideSheet();accent("");setNav(true);
-const items=L.err.map(id=>{const[u,k]=id.split(":");const un=unitById(u);return un&&un.ex[+k]?{ex:un.ex[+k],lang:un.lang,id,unit:un}:null}).filter(Boolean);
-const sq=items.filter(i=>i.lang==="sql").length,py=items.length-sq;
+function review(){view="review";S=null;hideSheet();accent("t-"+L.track);setNav(true);
+const items=L.err.map(id=>{const[u,k]=id.split(":");const un=unitById(u);return un&&un.ex[+k]?{ex:un.ex[+k],lang:un.ex[+k].l||un.lang,id,unit:un,tk:un.tk}:null}).filter(Boolean);
 app.innerHTML=top_()+`<h1 style="font-size:32px">Ripasso degli errori</h1>
 <p class="mut">Gli esercizi che sbagli finiscono qui. Quando li indovini, escono dalla lista.</p>
-<div class="stats"><div class="stat"><b>SQL</b><span>${sq}</span></div><div class="stat" style="--ac:var(--py)"><b>Python</b><span>${py}</span></div></div>
-${items.length?`<button class="btn" id="rv">Ripassa ${Math.min(items.length,12)} esercizi</button><h3 style="margin-top:26px">In lista</h3>${items.map(i=>`<div class="card"><small class="mut">${i.lang==="py"?"Python":"SQL"} · ${esc(i.unit.t)}</small><h3 style="margin:4px 0 0">${esc(i.ex.q)}</h3></div>`).join("")}`:`<div class="card"><h3>Nessun errore da ripassare</h3><p class="mut" style="margin:0">Completa qualche unità: se sbagli qualcosa, lo ritrovi qui.</p></div>`}`;
+<div class="stats">${TR.map(t=>`<div class="stat t-${t.k}"><b>${t.n}</b><span>${items.filter(i=>i.tk===t.k).length}</span></div>`).join("")}</div>
+${items.length?`<button class="btn" id="rv">Ripassa ${Math.min(items.length,12)} esercizi</button><h3 style="margin-top:26px">In lista</h3>${items.map(i=>`<div class="card"><small class="mut">${trackOf(i.tk).n} · ${esc(i.unit.t)}</small><h3 style="margin:4px 0 0">${esc(i.ex.q)}</h3></div>`).join("")}`:`<div class="card"><h3>Nessun errore da ripassare</h3><p class="mut" style="margin:0">Completa qualche unità: se sbagli qualcosa, lo ritrovi qui.</p></div>`}`;
 const b=$("#rv");if(b)b.onclick=()=>start(shuffle(items).slice(0,12),"review");scrollTo(0,0)}
 
-/* ===== Giallo ===== */
-function mUnlocked(i){const c=MY[i];return (i===0||L.myst[MY[i-1].id])&&(!c.req||L.done[c.req])}
-function reqLabel(c){const u=unitById(c.req);const list=u.lang==="py"?PY:SQL;return (u.lang==="py"?"Python":"SQL")+" · unità "+(list.indexOf(u)+1)+" ("+u.t+")"}
-function myst(){view="myst";S=null;hideSheet();accent("my");setNav(true);
-const solved=MY.filter(c=>L.myst[c.id]).length;
-app.innerHTML=top_()+`<div class="mhero"><svg viewBox="0 0 600 220" role="img" aria-label="Una corona d'oro davanti alla torre di Valdoro, di notte">
-<rect width="600" height="220" fill="#3b2275"/><circle cx="510" cy="52" r="28" fill="#f4e9c8"/><circle cx="498" cy="46" r="28" fill="#3b2275"/>
-<g fill="#2a1757"><rect x="60" y="70" width="70" height="150"/><rect x="52" y="56" width="16" height="20"/><rect x="77" y="56" width="16" height="20"/><rect x="102" y="56" width="16" height="20"/><rect x="122" y="56" width="16" height="20"/><rect x="0" y="160" width="600" height="60"/><rect x="420" y="110" width="50" height="110"/><polygon points="415,110 445,70 475,110"/></g>
-<rect x="88" y="100" width="14" height="22" rx="7" fill="#ffc800"/><rect x="436" y="140" width="10" height="16" rx="5" fill="#ffc800" opacity=".7"/>
-<g transform="translate(220 62)"><path d="M0 92 L-6 22 L34 56 L80 0 L126 56 L166 22 L160 92 Z" fill="#ffc800" stroke="#d99a00" stroke-width="5" stroke-linejoin="round"/><rect x="-2" y="88" width="164" height="22" rx="6" fill="#e0a800"/><circle cx="80" cy="60" r="12" fill="#ff4b4b"/><circle cx="34" cy="70" r="8" fill="#1cb0f6"/><circle cx="126" cy="70" r="8" fill="#58cc02"/></g>
-<g fill="#fff"><circle cx="190" cy="40" r="2"/><circle cx="330" cy="28" r="1.6"/><circle cx="560" cy="120" r="2"/><circle cx="30" cy="30" r="1.6"/><circle cx="400" cy="60" r="1.4"/></g></svg>
-<div><h1>Il furto della Corona di Valdoro</h1><p>${solved===MY.length?"Caso risolto.":"Capitoli risolti: "+solved+" di "+MY.length+". Ogni capitolo si sblocca quando completi l'unità che serve."}</p></div></div>
-${MY.map((c,i)=>{const done=L.myst[c.id],open=mUnlocked(i);const st=done?"done":open?"":"lock";
-const sub=done?"Risolto":open?"Pronto da giocare":(i>0&&!L.myst[MY[i-1].id]?"Risolvi prima il capitolo "+i:"Completa "+reqLabel(c));
-return `<button class="ch ${st}" data-i="${i}"><span class="n">${done?"✓":i+1}</span><span><b>${esc(c.t)}</b><small>${esc(sub)}</small></span></button>`}).join("")}`;
-app.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(mUnlocked(i))chapter(i)});scrollTo(0,0)}
-
-function chapter(i){const c=MY[i];view="lesson";accent("my");setNav(false);hideSheet();
-app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:${Math.round(i/MY.length*100)}%"></i></div></div>
-<section class="story"><p class="eb">Capitolo ${i+1}</p><h1 style="font-size:30px">${esc(c.t)}</h1>${c.story.map(p=>"<p>"+p+"</p>").join("")}</section>
-<div class="foot"><div><button class="btn" id="go">${i===MY.length-1?"Fai la tua accusa":"Consulta il registro"}</button></div></div><div style="height:90px"></div>`;
-$("#quit").onclick=myst;$("#go").onclick=()=>mEx(i);scrollTo(0,0)}
-function mEx(i){const c=MY[i];hideSheet();
-app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:${Math.round(i/MY.length*100)}%"></i></div></div>
-<section class="ex"><p class="eb">Capitolo ${i+1} · ${c.lang==="py"?"Python":"SQL"}</p><p class="q">${esc(c.ex.q)}</p><div id="exb"></div></section>
-<div class="foot"><div><button class="btn" id="chk" disabled>${i===MY.length-1?"Accusa":"Esegui"}</button></div></div><div style="height:100px"></div>`;
+/* ===== Giochi ===== */
+const gDone=g=>g.ch.filter(c=>L.myst[c.id]).length;
+function chOpen(g,i){const c=g.ch[i];return (i===0||L.myst[g.ch[i-1].id])&&(!c.req||L.done[c.req])}
+function reqLabel(c){const u=unitById(c.req);if(!u)return "";const t=trackOf(u.tk);return t.n+" · unità "+(t.u.indexOf(u)+1)+" ("+u.t+")"}
+const art=(g,h)=>`<svg viewBox="0 ${h?35:0} 600 ${h?150:220}" role="img" aria-label="${esc(g.t)}">${g.art}</svg>`;
+function games(){view="games";S=null;hideSheet();accent("t-game");setNav(true);
+app.innerHTML=top_()+`<h1 style="font-size:32px">Giochi</h1><p class="mut" style="margin-top:-4px">Storie da risolvere con SQL, Python e Power BI. Ogni capitolo si sblocca con le unità dei corsi.</p>
+<div class="games">${GAMES.map(g=>`<button class="game" data-g="${g.id}" style="--gc:${g.cd}">${art(g,1)}<div><span><b>${esc(g.t)}</b><small>${esc(g.sub)}</small></span><span class="pr">${gDone(g)}/${g.ch.length}</span></div></button>`).join("")}</div>`;
+app.querySelectorAll(".game").forEach(b=>b.onclick=()=>game(GAMES.find(g=>g.id===b.dataset.g)));scrollTo(0,0)}
+function game(g){view="games";S=null;hideSheet();accent("t-game",g);setNav(true);
+const solved=gDone(g);
+app.innerHTML=top_()+`<div class="ghero">${art(g)}<div><h1>${esc(g.t)}</h1><p>${solved===g.ch.length?"Storia completata.":"Capitoli risolti: "+solved+" di "+g.ch.length+"."}</p></div></div>
+${g.ch.map((c,i)=>{const done=L.myst[c.id],open=chOpen(g,i);const st=done?"done":open?"":"lock";
+const sub=done?"Risolto":open?"Pronto da giocare":(i>0&&!L.myst[g.ch[i-1].id]?"Risolvi prima il capitolo "+i:"Completa "+reqLabel(c));
+return `<button class="ch ${st}" data-i="${i}"><span class="n">${done?"✓":i+1}</span><span><b>${esc(c.t)}</b><small>${esc(sub)}</small></span></button>`}).join("")}
+<p style="margin-top:18px"><button class="btn" id="back" style="background:var(--line);color:var(--ink);box-shadow:none">Tutti i giochi</button></p>`;
+$("#back").onclick=games;
+app.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(chOpen(g,i))chapter(g,i)});scrollTo(0,0)}
+function chapter(g,i){const c=g.ch[i];view="lesson";accent("t-game",g);setNav(false);hideSheet();const last=i===g.ch.length-1;
+app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:${Math.round(i/g.ch.length*100)}%"></i></div></div>
+<section class="story"><p class="eb">${esc(g.t)} · capitolo ${i+1}</p><h1 style="font-size:30px">${esc(c.t)}</h1>${c.story.map(p=>"<p>"+p+"</p>").join("")}</section>
+<div class="foot"><div><button class="btn" id="go">${last?"Prendi la decisione":"Interroga i dati"}</button></div></div><div style="height:90px"></div>`;
+$("#quit").onclick=()=>game(g);$("#go").onclick=()=>gEx(g,i);scrollTo(0,0)}
+function gEx(g,i){const c=g.ch[i];hideSheet();const last=i===g.ch.length-1;
+app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:${Math.round(i/g.ch.length*100)}%"></i></div></div>
+<section class="ex"><p class="eb">Capitolo ${i+1}${last?"":" · "+langName(c.lang)}</p><p class="q">${esc(c.ex.q)}</p><div id="exb"></div></section>
+<div class="foot"><div><button class="btn" id="chk" disabled>${last?"Decidi":"Esegui"}</button></div></div><div style="height:100px"></div>`;
 const api=mount(c.ex,c.lang,$("#exb"),r=>{$("#chk").disabled=!r});
-$("#quit").onclick=myst;
+$("#quit").onclick=()=>game(g);
 $("#chk").onclick=()=>{const ok=api.ok();api.lock();$("#chk").disabled=true;
-if(ok)showSheet(true,"<p>"+esc(c.ex.x)+"</p>","Vedi il risultato",()=>mRes(i));
-else showSheet(false,"<p>"+(i===MY.length-1?"Il Capitano scuote la testa: le prove dicono altro. Rileggi gli indizi dei capitoli.":"Il registro restituisce qualcosa di strano. Ricontrolla la sintassi.")+"</p>","Riprova",()=>mEx(i))};scrollTo(0,0)}
-function mRes(i){const c=MY[i];hideSheet();const first=!L.myst[c.id];if(first){L.myst[c.id]=true;L.xp+=30;bumpStreak();save()}
-const last=i===MY.length-1;
-app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:${Math.round((i+1)/MY.length*100)}%"></i></div></div>
-<section class="story"><p class="eb">${last?"Epilogo":"Risultato della query"}</p><h1 style="font-size:28px">${last?"Caso risolto":esc(c.t)}</h1>
+if(ok)showSheet(true,"<p>"+esc(c.ex.x)+"</p>","Vedi il risultato",()=>gRes(g,i));
+else showSheet(false,"<p>"+(last?"Non torna: rileggi gli indizi dei capitoli precedenti.":"Il risultato non è quello che ti serve. Ricontrolla il codice.")+"</p>","Riprova",()=>gEx(g,i))};scrollTo(0,0)}
+function gRes(g,i){const c=g.ch[i];hideSheet();const first=!L.myst[c.id];if(first){L.myst[c.id]=true;L.xp+=30;bumpStreak();save()}
+const last=i===g.ch.length-1;const nxt=!last&&chOpen(g,i+1);
+app.innerHTML=`<div class="lt"><button class="x" id="quit" aria-label="Esci">×</button><div class="bar"><i style="width:${Math.round((i+1)/g.ch.length*100)}%"></i></div></div>
+<section class="story"><p class="eb">${last?"Epilogo":"Risultato"}</p><h1 style="font-size:28px">${last?"Storia completata":esc(c.t)}</h1>
 ${c.res?`<div class="scroll"><table><thead><tr>${c.res.c.map(h=>"<th>"+esc(h)+"</th>").join("")}</tr></thead><tbody>${c.res.r.map(r=>"<tr>"+r.map(v=>v===null?'<td class="null">NULL</td>':"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")}</tbody></table></div>`:""}
-<p class="clue">${esc(c.clue)}</p>${first?'<p class="mut">+30 XP</p>':""}</section>
-<div class="foot"><div><button class="btn" id="go">${last||!mUnlocked(i+1)?"Torna al giallo":"Capitolo successivo"}</button></div></div><div style="height:90px"></div>`;
-$("#quit").onclick=myst;$("#go").onclick=()=>(!last&&mUnlocked(i+1))?chapter(i+1):myst();scrollTo(0,0)}
+<p class="clue">${esc(c.clue)}</p>${first?'<p class="mut">+30 XP</p>':""}${!last&&!nxt?`<p class="mut">Il prossimo capitolo si sblocca con: ${esc(reqLabel(g.ch[i+1]))}.</p>`:""}</section>
+<div class="foot"><div><button class="btn" id="go">${nxt?"Capitolo successivo":"Torna alla storia"}</button></div></div><div style="height:90px"></div>`;
+$("#quit").onclick=()=>game(g);$("#go").onclick=()=>nxt?chapter(g,i+1):game(g);scrollTo(0,0)}
 
 home();
-if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!location.hostname.endsWith("claude.ai")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 }
 </script>
 </body>
