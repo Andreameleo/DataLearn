@@ -101,6 +101,6 @@ const P1=(()=>{
  const b1=BOSS1.filter((_,i)=>i!==1), b2=BOSS2.filter((_,i)=>i!==6);
  return {n:1,city:"Primaluce",topic:"SELECT, FROM e alias",cityImg:"primaluce",maestro:{name:"Maestra Ilda",img:"ilda"},
   intro:"Dove ogni query vede la luce. Qui si impara a scegliere le colonne con SELECT, a indicare la tabella con FROM e a dare nuovi nomi con gli alias.",
-  boss:{name:"Il Custode delle Colonne",img:"custode",rageImg:"custode_furia",intro:"«Nessuno sale la Torre senza conoscere le colonne. Mostrami ciò che hai imparato… se ne sei capace.»",rage:"«Credi di aver vinto? Le mie colonne non crollano così facilmente!»",win:"«Va', viandante. Le colonne ti obbediscono.»",lose:"«Torna quando conoscerai davvero le colonne.»",trophy:"Sigillo del Custode"},
+  boss:{name:"Il Custode delle Colonne",img:"custode",rageImg:"custode_furia",intro:"«Nessuno attraversa il Regno senza conoscere le colonne. Mostrami ciò che hai imparato… se ne sei capace.»",rage:"«Credi di aver vinto? Le mie colonne non crollano così facilmente!»",win:"«Va', viandante. Le colonne ti obbediscono.»",lose:"«Torna quando conoscerai davvero le colonne.»",trophy:"Sigillo del Custode"},
   th,lab,b1,b2};
 })();
