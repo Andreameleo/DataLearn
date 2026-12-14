@@ -1,4 +1,4 @@
-const CACHE = "dataleveling-v1";
+const CACHE = "dataleveling-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "data/p1.js", "data/d1.js", "data/d2.js", "data/d3.js", "data/d4.js", "data/d5.js", "data/d6.js", "data/d7.js"];
 
